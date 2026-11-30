@@ -458,12 +458,6 @@ this.smartScheduler.AppointmentMapping = new SchedulerAppointmentMapping
 {% endhighlight %}
 {% endtabs %}
 
-When you ask the assist view to create, reschedule, or delete a meeting, it performs the following actions:
-
-- Creates a new `Meeting` instance and fills the mapped properties.
-- Updates the mapped properties on the existing `Meeting` when it is edited.
-- Removes the `Meeting` from the `AppointmentsSource` when it is deleted.
-
 ### Custom resource mapping
 
 Map your resource model to the scheduler resource fields using the [Mapping](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SchedulerResourceView.html) property of the `ResourceView`.
@@ -521,27 +515,6 @@ this.smartScheduler.ResourceView = new SchedulerResourceView
 
 {% endhighlight %}
 {% endtabs %}
-
-The assist view finds resources by their mapped `Name`, for example, *"Schedule a meeting with Alice."* It stores the matching resource `Id` in the mapped `ResourceIds` property of the appointment.
-
-### Supported mapping properties
-
-| Mapping class | Property | Description |
-|---|---|---|
-| `SchedulerAppointmentMapping` | `Subject` | Title of the appointment. |
-| | `StartTime` / `EndTime` | Start and end date-time of the appointment. |
-| | `IsAllDay` | Indicates whether the appointment is an all-day appointment. |
-| | `Notes` | Description or notes of the appointment. |
-| | `Background` | Background color of the appointment. |
-| | `ResourceIds` | Collection of assigned resource IDs. |
-| | `Reminders` | Reminders collection of the appointment. |
-| `SchedulerResourceMapping` | `Id` | Unique ID of the resource. |
-| | `Name` | Display name of the resource. The assist view uses it to match resources. |
-| | `Background` / `Foreground` | Background and foreground colors of the resource. |
-
-N>
-- Property names in the mapping must match the model property names exactly.
-- Without a mapping, the `AppointmentsSource` is a collection of `SchedulerAppointment` and works as usual.
 
 ## Template Customization
 
@@ -773,16 +746,6 @@ View switching honors the [AllowedViews](https://help.syncfusion.com/cr/maui/Syn
 
 ## Smart rescheduling
 
-The Smart rescheduling capability allows users to reschedule multiple matching appointments using a single natural language request in the assist panel.
-
-### Reschedule multiple appointments
-
-Users can reschedule all matching appointments at once by specifying terms such as *all* or *every* in the natural language request. The Smart Scheduler identifies the matching appointments and updates them based on the requested date or time.
-
-The following examples illustrate common smart rescheduling requests:
-
-- *"Reschedule all of Sarah's meetings to 3 PM."*
-- *"Move every project review meeting to tomorrow."*
-- *"Reschedule all of today's appointments with Zoey Addison to tomorrow."*
+The Smart Scheduler allows users to reschedule multiple matching appointments using a single natural language request in the assist view. Include terms such as **all** or **every** in the request to reschedule every matching appointment.
 
 ![Smart rescheduling in .NET MAUI AI-Powered Scheduler.](images/working-with-smart-scheduler/maui-smart-scheduler-view-smart-reschedule.gif)
