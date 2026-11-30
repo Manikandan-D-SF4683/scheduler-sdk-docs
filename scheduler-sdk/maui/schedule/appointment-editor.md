@@ -1295,54 +1295,148 @@ The binding context of the template is an `AppointmentEditorDetails` object, whi
 </table>
 
 {% tabs %}
-{% highlight xaml tabtitle="MainPage.xaml" hl_lines="4 5 6" %}
+{% highlight xaml tabtitle="MainPage.xaml" hl_lines="4" %}
 
 <scheduler:SfScheduler x:Name="Scheduler"
                        View="Week"
                        AppointmentEditorMode="Add,Edit">
     <scheduler:SfScheduler.AppointmentEditorTemplate>
         <DataTemplate>
-            <Grid Padding="16" RowDefinitions="Auto,Auto,Auto">
-                <Label Text="{Binding HeaderText}" />
-                <Entry Grid.Row="1"
-                       Text="{Binding SchedulerAppointment.Subject, Mode=TwoWay}" />
-                <HorizontalStackLayout Grid.Row="2" Spacing="8">
-                    <Button Text="Save" Clicked="OnEditorSaveClicked" />
-                    <Button Text="Cancel" Clicked="OnEditorCancelClicked" />
-                    <Button Text="Close" Clicked="OnEditorCloseClicked" />
-                </HorizontalStackLayout>
-            </Grid>
+            <ScrollView>
+                <Border StrokeThickness="0"
+                        Background="#F8FAFC"
+                        StrokeShape="RoundRectangle 20"
+                        Padding="20">
+                    <VerticalStackLayout Spacing="16">
+                        <!-- Header -->
+                        <Border Background="#6750A4"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 12"
+                                Padding="12">
+                        <Label Text="{Binding HeaderText}"
+                               TextColor="White"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"/>
+                        </Border>
+                        <!-- Subject -->
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Subject"
+                                FontAttributes="Bold"
+                                TextColor="#334155" />
+                            <Entry Placeholder="Enter subject"
+                                Background="#FFFFFF"
+                                Text="{Binding SchedulerAppointment.Subject, Mode=TwoWay}" />
+                        </VerticalStackLayout>
+                        <!-- Start Time -->
+                        <Frame BackgroundColor="#EEF2FF"
+                               CornerRadius="12"
+                               Padding="12">
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="Start Time"
+                                       FontAttributes="Bold"
+                                       TextColor="#4338CA" />
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                                    <DatePicker Date="{Binding SchedulerAppointment.StartTime, Mode=TwoWay}" />
+                                    <TimePicker Grid.Column="1" Time="{Binding SchedulerAppointment.StartTime.TimeOfDay, Mode=TwoWay}" />
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Frame>
+                        <!-- End Time -->
+                        <Frame BackgroundColor="#ECFDF5"
+                               CornerRadius="12"
+                               Padding="12">
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="End Time"
+                                       FontAttributes="Bold"
+                                       TextColor="#047857" />
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                                    <DatePicker Date="{Binding SchedulerAppointment.EndTime, Mode=TwoWay}" />
+                                    <TimePicker Grid.Column="1" Time="{Binding SchedulerAppointment.EndTime.TimeOfDay, Mode=TwoWay}" />
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Frame>
+                        <!-- All-day -->
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="All-Day Event"
+                                   VerticalOptions="Center"
+                                   FontAttributes="Bold"
+                                   TextColor="#334155" />
+                            <Switch Grid.Column="1"
+                                    IsToggled="{Binding SchedulerAppointment.IsAllDay, Mode=TwoWay}" />
+                        </Grid>
+                        <!-- Notes -->
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Notes"
+                                   FontAttributes="Bold"
+                                   TextColor="#334155" />
+                            <Editor HeightRequest="120"
+                                    Placeholder="Add notes"
+                                    Background="#FFFFFF"
+                                    Text="{Binding SchedulerAppointment.Notes, Mode=TwoWay}" />
+                        </VerticalStackLayout>
+                        <!-- Action Buttons -->
+                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                            <Button Text="Save"
+                                    BackgroundColor="#4F46E5"
+                                    TextColor="White"
+                                    CornerRadius="10"
+                                    Clicked="OnEditorSaveClicked" />
+                            <Button Grid.Column="1"
+                                    Text="Cancel"
+                                    BackgroundColor="#EF4444"
+                                    TextColor="White"
+                                    CornerRadius="10"
+                                    Clicked="OnEditorCancelClicked" />
+                            <Button Grid.Column="2"
+                                    Text="Close"
+                                    BackgroundColor="#64748B"
+                                    TextColor="White"
+                                    CornerRadius="10"
+                                    Clicked="OnEditorCloseClicked" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+            </ScrollView>
         </DataTemplate>
     </scheduler:SfScheduler.AppointmentEditorTemplate>
 </scheduler:SfScheduler>
 
 {% endhighlight %}
 {% highlight c# tabtitle="MainPage.xaml.cs" %}
-
-private void OnEditorSaveClicked(object sender, EventArgs e)
+using Syncfusion.Maui.Scheduler;
+. . .
+public partial class MainPage : ContentPage
 {
-    if ((sender as BindableObject)?.BindingContext is AppointmentEditorDetails details)
+    public MainPage()
     {
-        details.Save();
+        InitializeComponent();
+    }
+
+    private void OnEditorSaveClicked(object sender, EventArgs e)
+    {
+        if ((sender as BindableObject)?.BindingContext is AppointmentEditorDetails details)
+        {
+            details.Save();
+        }
+    }
+
+    private void OnEditorCancelClicked(object sender, EventArgs e)
+    {
+        if ((sender as BindableObject)?.BindingContext is AppointmentEditorDetails details)
+        {
+            details.Cancel();
+        }
+    }
+    
+    private void OnEditorCloseClicked(object sender, EventArgs e)
+    {
+        if ((sender as BindableObject)?.BindingContext is AppointmentEditorDetails details)
+        {
+            details.Close();
+        }
     }
 }
-
-private void OnEditorCancelClicked(object sender, EventArgs e)
-{
-    if ((sender as BindableObject)?.BindingContext is AppointmentEditorDetails details)
-    {
-        details.Cancel();
-    }
-}
-
-private void OnEditorCloseClicked(object sender, EventArgs e)
-{
-    if ((sender as BindableObject)?.BindingContext is AppointmentEditorDetails details)
-    {
-        details.Close();
-    }
-}
-
 {% endhighlight %}
 {% endtabs %}
 
