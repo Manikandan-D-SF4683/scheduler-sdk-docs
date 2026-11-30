@@ -18,15 +18,3 @@ Supply summary values through the `renderSummaryCell` event or the `template` op
 
 * [Summary row and column](./summary/summary-row-and-column) - Display summary values at the bottom and trailing edge of supported Timeline and vertical views, with or without resource grouping.
 * [Group summary](./summary/group-summary) - Display summary values in parent resource rows in supported Timeline views with hierarchical resource grouping.
-
-## API overview
-
-| API | Purpose |
-|---|---|
-| `summaryRow` | Enables and configures summary cells at the bottom of the content area. |
-| `summaryColumn` | Enables and configures summary cells at the trailing edge of resource rows. |
-| `groupSummary` | Enables summary bands for hierarchical resource parent rows. |
-| `renderSummaryCell` | Supplies calculated values or custom content for summary cells. |
-| `summaryCellClick` | Handles summary cell interactions. |
-| `refreshSummary` | Refreshes summary values after application data changes. |
-| `getSummaryCellDetails` | Retrieves details for a summary cell. |
