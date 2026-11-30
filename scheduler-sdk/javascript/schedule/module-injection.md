@@ -30,6 +30,7 @@ Available modules include:
 - `ICalendarExport` — enables exporting events to ICS
 - `ICalendarImport` — enables importing events from ICS
 - `Print` — enables print functionality
+- `FixedRows` — enables fixed resource rows in timeline views
 
 ## Module injection
 

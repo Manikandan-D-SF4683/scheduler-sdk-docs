@@ -92,6 +92,8 @@ Some scenarios require different configurations per view. Define view-specific S
 | [`showWeekNumber`](https://ej2.syncfusion.com/documentation/api/schedule/views#showweeknumber) | Boolean | When set to `true`, shows the week number on the respective weeks.| Applicable on Day, Week, Work Week, and Month views. |
 | [`allowVirtualScrolling`](https://ej2.syncfusion.com/documentation/api/schedule/views#allowvirtualscrolling) | Boolean | It is used to enable or disable the virtual scrolling functionality. | Applicable on Agenda and Timeline views. |
 | [`headerRows`](https://ej2.syncfusion.com/documentation/api/schedule/views#headerrows) | [HeaderRowsModel](../api/schedule/headerRowsModel) | Defines custom header rows on timeline views to display year, month, week, date, or hour labels on separate rows. | Applicable only on timeline views. |
+| [`cellWidth`](https://ej2.syncfusion.com/documentation/api/schedule/views#cellwidth) | Number | Sets the pixel width of each Timeline column. When it is not set, the Scheduler calculates the column width from the available space. | Applicable on timeline views, including Timeline Zoom presets. |
+| [`eventPlacement`](https://ej2.syncfusion.com/documentation/api/schedule/views#eventplacement) | String | Sets how events are placed in the day cells of this view. It overrides [`eventSettings.placement`](https://ej2.syncfusion.com/documentation/api/schedule/eventSettings#placement). | Applicable on timeline views and the Month view. |
 
 ### Day view
 
@@ -409,6 +411,41 @@ Use [`isSelected`](https://ej2.syncfusion.com/documentation/api/schedule/views#i
 {% endtabs %}
 
 {% previewsample "https://helpstaging.syncfusion.com/code-snippet/scheduler-sdk/javascript/schedule/view-cs18" %}
+
+## Timeline zooming
+
+Timeline Zooming switches the Scheduler between ordered Timeline presets. Each preset is a Timeline view configuration identified by a stable `key`. The first preset is the broadest and the last preset is the finest. An empty [`zoomLevels`](https://ej2.syncfusion.com/documentation/api/schedule#zoomlevels) collection disables Timeline Zooming.
+
+A preset accepts the same fields as a [`views`](https://ej2.syncfusion.com/documentation/api/schedule/views) object, plus `key`. The `option` value must be one of `TimelineDay`, `TimelineWeek`, `TimelineWorkWeek`, `TimelineMonth`, or `TimelineYear`. A `TimelineYear` preset is accepted only when its `orientation` is `Vertical`. A preset without a `key`, a duplicate `key`, or an unsupported `option` is skipped.
+
+When [`zoomLevel`](https://ej2.syncfusion.com/documentation/api/schedule#zoomlevel) is not set, the first valid preset is selected. A value that does not match any preset key also falls back to the first valid preset. Change the active preset by assigning its key to `zoomLevel` and calling `dataBind()`.
+
+Ctrl + mouse wheel over the content area moves to the next finer preset (wheel up) or the previous broader preset (wheel down). A two-finger pinch does the same. The date under the pointer stays in view, and the vertical scroll position is kept. The change is skipped while a drag, resize, or other interaction is in progress, and no event is raised when the active preset is already the first or the last.
+
+The [`actionBegin`](https://ej2.syncfusion.com/documentation/api/schedule#actionbegin) and [`actionComplete`](https://ej2.syncfusion.com/documentation/api/schedule#actioncomplete) events are raised with `requestType` set to `zoomChange`. Cancel the action in `actionBegin` to keep the current preset. The event arguments also provide:
+
+| Argument | Description |
+|----------|-------------|
+| `previousLevel` | Key of the preset before the change. |
+| `currentLevel` | Key of the preset after the change. |
+
+The example below defines three presets, from Timeline Month to Timeline Day, and selects a preset from a slider. Ctrl + mouse wheel and pinch work on the same list.
+
+{% tabs %}
+{% highlight js tabtitle="index.js" %}
+{% include code-snippet/scheduler-sdk/javascript/schedule/timeline-zoom-cs1/index.js %}
+{% endhighlight %}
+{% highlight html tabtitle="index.html" %}
+{% include code-snippet/scheduler-sdk/javascript/schedule/timeline-zoom-cs1/index.html %}
+{% endhighlight %}
+{% highlight html tabtitle="es5-datasource.js" %}
+{% include code-snippet/scheduler-sdk/javascript/schedule/timeline-zoom-cs1/es5-datasource.js %}
+{% endhighlight %}
+{% endtabs %}
+
+{% previewsample "https://helpstaging.syncfusion.com/code-snippet/scheduler-sdk/javascript/schedule/timeline-zoom-cs1" %}
+
+> Inject the Timeline view modules used by the presets, such as `TimelineViews`, `TimelineMonth`, and `TimelineYear`. Presets are not shown as separate buttons in the header.
 
 Refer to the [JavaScript Scheduler](https://www.syncfusion.com/scheduler-sdk/javascript-scheduler) feature tour for an overview, and visit the [Scheduler demo](https://ej2.syncfusion.com/demos/#/tailwind3/schedule/overview.html) for interactive examples.
 
