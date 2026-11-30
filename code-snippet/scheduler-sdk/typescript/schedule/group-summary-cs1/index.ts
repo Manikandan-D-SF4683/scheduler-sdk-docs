@@ -30,7 +30,7 @@ const scheduleObj: Schedule = new Schedule({
     ],
     group: { resources: ['Buildings', 'Rooms'] },
     eventSettings: { dataSource: groupSummaryData },
-    groupSummary: { enable: true, resources: ['Buildings'], cellUnit: 'Date' },
+    groupSummary: { enable: true, resources: ['Buildings'], cellUnit: 'Hour' },
     renderSummaryCell: (args: RenderSummaryCellEventArgs) => {
         if (args.renderType === 'GroupSummary') {
             const count: number = args.eventData ? args.eventData.length : 0;
