@@ -10,8 +10,8 @@ const scheduleObj: Schedule = new Schedule({
     currentView: 'Week',
     eventSettings: { dataSource: summaryData },
     views: [
-        { option: 'Week', summaryRow: { enable: true }, summaryColumn: { enable: true, cellUnit: 'Slot' } },
-        { option: 'TimelineWeek', summaryRow: { enable: true, cellUnit: 'Date' }, summaryColumn: { enable: true } }
+        { option: 'Week' },
+        { option: 'TimelineWeek' }
     ],
     summaryRow: {
         enable: true,
