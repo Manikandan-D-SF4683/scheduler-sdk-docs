@@ -12,8 +12,8 @@ const scheduleObj: Schedule = new Schedule({
     summaryRow: { enable: true },
     summaryColumn: { enable: true, cellUnit: 'Slot' },
     views: [
-        { option: 'Week', summaryRow: { enable: true } },
-        { option: 'TimelineWeek', summaryRow: { enable: true, cellUnit: 'Date' } }
+        { option: 'Week' },
+        { option: 'TimelineWeek' }
     ],
     renderSummaryCell: (args: RenderSummaryCellEventArgs) => {
         if (args.renderType === 'SummaryRowLabel' || args.renderType === 'SummaryColumnLabel') {
