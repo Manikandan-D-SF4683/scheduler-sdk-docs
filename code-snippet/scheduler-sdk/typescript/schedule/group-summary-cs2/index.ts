@@ -33,8 +33,8 @@ const scheduleObj: Schedule = new Schedule({
     groupSummary: {
         enable: true,
         resources: ['Buildings'],
-        cellUnit: 'Date',
-        template: '<strong class="group-summary-template">Group bookings</strong>'
+        cellUnit: 'Hour',
+        template: '<strong class="group-summary-template">${eventData.length} events</strong>'
     },
     summaryRow: { enable: true, cellUnit: 'Date' },
     summaryColumn: { enable: true },
