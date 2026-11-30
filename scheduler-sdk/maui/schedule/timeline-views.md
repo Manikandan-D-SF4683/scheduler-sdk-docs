@@ -1107,7 +1107,7 @@ public partial class MainPage : ContentPage
 {% endhighlight %}
 {% endtabs %}
 
-![Customize-Appointment-Height-in-Timeline-Views-in-.NET-MAUI-SfScheduler](images/timeline-views/customize-appointment-height-in-timeline%20views.png)
+![Customize-Appointment-Height-in-Timeline-Views-in-.NET-MAUI-SfScheduler](images/timeline-views/customize-appointment-height-in-timeline-views.png)
 
 ## View header
 

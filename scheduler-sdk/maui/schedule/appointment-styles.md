@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Appointment Styles in .NET MAUI Scheduler | Syncfusion
-description: Learn how to change the appearance of appointments in the Syncfusion .NET MAUI Scheduler using predefined appointment styles such as Filled, Tonal, Outlined, and more.
+description: Learn how to change the appearance of appointments in the Syncfusion .NET MAUI Scheduler using predefined appointment styles.
 platform: maui
 control: SfScheduler
 documentation: ug

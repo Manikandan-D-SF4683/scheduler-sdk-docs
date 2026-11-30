@@ -183,6 +183,14 @@ The following appointment properties are preserved during ICS import and export:
       <td>RecurrenceId</td>
       <td>RECURRENCE-ID</td>
     </tr>
+    <tr>
+      <td>BufferBefore</td>
+      <td>X-BUFFER-BEFORE</td>
+    </tr>
+    <tr>
+      <td>BufferAfter</td>
+      <td>X-BUFFER-AFTER</td>
+    </tr>
 </table>
 
 The following example exports all appointments from the Scheduler and later imports appointments from an ICS file:

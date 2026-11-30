@@ -332,10 +332,6 @@ public class BufferDurationConverter : IValueConverter
 
 N> The template is created for each visible band segment and clipped to the band. If the template cannot be created, the default band is displayed.
 
-## Restrict the drop based on a resource
-
-To restrict dropping an appointment to specific resources, set `Cancel` to `true` in the `AppointmentDrop` event, based on `Appointment`, `SourceResource`, and `TargetResource`. The drop is rejected when the appointment is dropped, and no indication is shown while dragging.
-
 ## ICS import and export
 
 When `EnableBuffer` is `true`, the buffers are exported as the `X-BUFFER-BEFORE` and `X-BUFFER-AFTER` properties, for example, `PT15M`, and only when their values are not `0`. The start and end times of the appointment are not changed. Files without these properties are imported with the buffer set to `0`.
