@@ -287,6 +287,8 @@ public partial class MainPage : ContentPage
 
 The [AutoRowHeight](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SchedulerMonthView.html#Syncfusion_Maui_Scheduler_SchedulerMonthView_AutoRowHeight) property of [SchedulerMonthView](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SchedulerMonthView.html) automatically adjusts the height of month rows based on the number of appointments. This provides more space for appointments in cells with higher appointment counts and helps reduce appointment truncation. Set `AutoRowHeight` to `true` to enable adaptive row heights.
 
+N> Adaptive row height is supported only when [NavigationDirection](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SchedulerMonthView.html#Syncfusion_Maui_Scheduler_SchedulerMonthView_NavigationDirection) is set to `Horizontal`.
+
 {% tabs %}
 {% highlight XAML tabtitle="XAML" hl_lines="8" %}
 
