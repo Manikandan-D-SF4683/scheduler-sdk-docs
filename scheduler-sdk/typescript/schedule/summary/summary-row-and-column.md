@@ -104,23 +104,6 @@ scheduleObj.refreshSummary();
 const details: any = scheduleObj.getSummaryCellDetails(element);
 console.log(details);
 ```
-
-### Event arguments
-
-The following `renderSummaryCell` arguments are most often used:
-
-| Argument | Description |
-|---|---|
-| `mode` | `Initial` when the layout is rendered and the cell is blank. `Refresh` after events render, when the value can be calculated. |
-| `renderType` | `SummaryRow`, `SummaryColumn`, `SummaryTotal`, `SummaryRowLabel`, `SummaryColumnLabel`, or `GroupSummary`. |
-| `text` | The text to display in the cell. Set it to change the cell content. |
-| `element` | The summary cell element. |
-| `startTime`, `endTime` | The time range the cell covers. |
-| `eventData` | The events in the cell's time range and resource scope. |
-| `resourceData`, `groupIndex` | The resource the cell belongs to, when resources are configured. |
-
-The label cells also trigger `renderSummaryCell`. Check `renderType` before setting `args.text` so that a calculated value does not replace a label.
-
 The summary layout refreshes automatically after appointment CRUD actions and Scheduler navigation.
 
 ## Customization
