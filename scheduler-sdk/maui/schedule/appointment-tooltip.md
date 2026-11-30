@@ -171,6 +171,7 @@ The [AppointmentToolTipTemplate](https://help.syncfusion.com/cr/maui/Syncfusion.
 
 ## Header Tooltip
 
+The tooltip for the built-in Scheduler header elements can be enabled by setting the `IsHeaderToolTipEnabled` property of `SchedulerHeaderView` to `true`. By default, the value is `false`.
 
 {% tabs %}
 {% highlight XAML hl_lines="8" %}

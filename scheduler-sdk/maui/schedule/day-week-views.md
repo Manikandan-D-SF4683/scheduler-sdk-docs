@@ -289,8 +289,6 @@ public partial class MainPage : ContentPage
 
 ## All-day panel scrolling
 
-## All-day panel scrolling
-
 The all-day panel supports vertical scrolling when the expanded panel contains more appointments than can be displayed within the available height in the Day, Week, and WorkWeek views. This allows users to access all all-day appointments while keeping the time slots visible. The scrolling behavior is applied automatically and does not require any additional property.
 
 {% tabs %}
