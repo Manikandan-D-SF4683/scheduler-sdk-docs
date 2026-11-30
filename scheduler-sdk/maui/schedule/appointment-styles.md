@@ -21,19 +21,21 @@ Set the `AppointmentStyle` property to a value of the `SchedulerAppointmentStyle
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" hl_lines="2" %}
 
-<scheduler:SfScheduler View="Week"
-                       AppointmentStyle="Tonal" />
+<scheduler:SfScheduler View="TimelineWeek"
+                       AppointmentStyle="Indented" />
 
 {% endhighlight %}
 {% highlight c# tabtitle="MainPage.xaml.cs" hl_lines="3" %}
 
 SfScheduler scheduler = new SfScheduler();
-scheduler.View = SchedulerView.Week;
-scheduler.AppointmentStyle = SchedulerAppointmentStyle.Tonal;
+scheduler.View = SchedulerView.TimelineWeek;
+scheduler.AppointmentStyle = SchedulerAppointmentStyle.Indented;
 this.Content = scheduler;
 
 {% endhighlight %}
 {% endtabs %}
+
+![Appointment-Style-In-.NET-MAUI-SfScheduler](images/appointment-style/appointment-style.png)
 
 ## Available styles
 

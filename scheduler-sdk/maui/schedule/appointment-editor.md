@@ -983,7 +983,7 @@ Use the `SchedulerAppointmentEditorValidation` class to define validation rules 
     </scheduler:SfScheduler>
 </ContentPage>
 {% endhighlight %}
-{% highlight c# tabtitle="C#" hl_lines="10 11 12 13 14 15 16 17 19 20 21 22 23" %}
+{% highlight c# tabtitle="C#" hl_lines="10 11 12 14 17 19 22 24" %}
 using Syncfusion.Maui.Scheduler;
 
 . . .
@@ -998,14 +998,7 @@ public partial class MainPage : ContentPage
             Subject = new SchedulerFieldValidationRule()
             {
                 IsRequired = true,
-                MinLength = 3,
-                MaxLength = 100
             },
-
-            Location = new SchedulerFieldValidationRule()
-            {
-                IsRequired = true
-            }
         };
     }
 }
@@ -1056,6 +1049,217 @@ The `SchedulerFieldValidationRule` class provides the following validation optio
       <td>Specifies the error message displayed when the input does not match the specified regular expression pattern.</td>
     </tr>
 </table>
+
+#### Required field validation
+
+To require users to enter a value before saving an appointment, set the `IsRequired` property to `true`.
+
+{% tabs %}
+{% highlight xaml tabtitle="XAML"%}
+<ContentPage   
+    . . .
+    xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
+    <scheduler:SfScheduler x:Name="scheduler"
+                           View="Day"
+                           AppointmentEditorMode="Add,Edit">
+    </scheduler:SfScheduler>
+</ContentPage>
+{% endhighlight %}
+{% highlight c# tabtitle="C#" hl_lines="13" %}
+using Syncfusion.Maui.Scheduler;
+. . .
+public partial class MainPage : ContentPage
+{
+    public MainPage()
+    {
+        InitializeComponent();
+
+        scheduler.EditorValidation = new SchedulerAppointmentEditorValidation()
+        {
+            Subject = new SchedulerFieldValidationRule()
+            {
+                IsRequired = true,
+            },
+
+            Location = new SchedulerFieldValidationRule()
+            {
+                IsRequired = true
+            }
+
+            Description = new SchedulerFieldValidationRule()
+            {
+                IsRequired = true
+            }
+        };
+    }
+}
+{% endhighlight %}
+{% endtabs %}
+
+When the field is left empty, the editor displays an error message and prevents the appointment from being saved.
+
+![Appointment-editor-validation-in-.NET-MAUI-SfScheduler](images/appointment-editor/appointment-editor-validation.png)
+
+#### Length validation
+
+Use the `MinLength` and `MaxLength` properties to restrict the number of characters that can be entered.
+
+{% tabs %}
+{% highlight xaml tabtitle="XAML"%}
+<ContentPage   
+    . . .
+    xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
+    <scheduler:SfScheduler x:Name="scheduler"
+                           View="Day"
+                           AppointmentEditorMode="Add,Edit">
+    </scheduler:SfScheduler>
+</ContentPage>
+{% endhighlight %}
+{% highlight c# tabtitle="C#" hl_lines="14 15" %}
+using Syncfusion.Maui.Scheduler;
+. . .
+public partial class MainPage : ContentPage
+{
+    public MainPage()
+    {
+        InitializeComponent();
+
+        scheduler.EditorValidation = new SchedulerAppointmentEditorValidation()
+        {
+            Subject = new SchedulerFieldValidationRule()
+            {
+                IsRequired = true,
+                MinLength = 5,
+                MaxLength = 20
+            },
+        };
+    }
+}
+{% endhighlight %}
+{% endtabs %}
+
+![Appointment-editor-length-validation-in-.NET-MAUI-SfScheduler](images/appointment-editor/appointment-editor-length-validation.png)
+
+#### Pattern validation
+
+Input values can be validated against a regular expression by using the `RegexPattern` property.
+
+{% tabs %}
+{% highlight xaml tabtitle="XAML"%}
+<ContentPage   
+    . . .
+    xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
+    <scheduler:SfScheduler x:Name="scheduler"
+                           View="Day"
+                           AppointmentEditorMode="Add,Edit">
+    </scheduler:SfScheduler>
+</ContentPage>
+{% endhighlight %}
+{% highlight c# tabtitle="C#" hl_lines="16" %}
+using Syncfusion.Maui.Scheduler;
+. . .
+public partial class MainPage : ContentPage
+{
+    public MainPage()
+    {
+        InitializeComponent();
+
+        scheduler.EditorValidation = new SchedulerAppointmentEditorValidation()
+        {
+            Subject = new SchedulerFieldValidationRule()
+            {
+                IsRequired = true,
+                MinLength = 5,
+                MaxLength = 20,
+                RegexPattern = @"^[A-Za-z0-9\s]+$"
+            },
+        };
+    }
+}
+{% endhighlight %}
+{% endtabs %}
+
+This configuration allows only letters, numbers, and spaces in the subject field.
+
+![Appointment-editor-pattern-validation-in-.NET-MAUI-SfScheduler](images/appointment-editor/appointment-editor-pattern-validation.png)
+
+#### Custom error messages
+
+Each validation rule supports custom error messages that can be displayed when validation fails.
+
+{% tabs %}
+{% highlight xaml tabtitle="XAML"%}
+<ContentPage   
+    . . .
+    xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
+    <scheduler:SfScheduler x:Name="scheduler"
+                           View="Day"
+                           AppointmentEditorMode="Add,Edit">
+    </scheduler:SfScheduler>
+</ContentPage>
+{% endhighlight %}
+{% highlight c# tabtitle="C#" hl_lines="14 16 18 20" %}
+using Syncfusion.Maui.Scheduler;
+. . .
+public partial class MainPage : ContentPage
+{
+    public MainPage()
+    {
+        InitializeComponent();
+
+        scheduler.EditorValidation = new SchedulerAppointmentEditorValidation()
+        {
+            Subject = new SchedulerFieldValidationRule()
+            {
+                IsRequired = true,
+                RequiredErrorMessage = "Please enter an appointment title.",
+                MinLength = 5,
+                MinLengthErrorMessage = "The subject must contain at least 5 characters.",
+                MaxLength = 20,
+                MaxLengthErrorMessage = "The subject must contain at most 20 characters.",
+                RegexPattern = @"^[A-Za-z0-9\s]+$",
+                RegexErrorMessage = "The subject can only contain letters, numbers, and spaces."
+            },
+        };
+    }
+}
+{% endhighlight %}
+{% endtabs %}
+
+![Appointment-editor-custom-error-message-validation-in-.NET-MAUI-SfScheduler](images/appointment-editor/appointment-editor-custom-error-message.png)
+
+#### Validate appointment date and time range
+
+The built-in editor automatically validates the selected appointment start and end values. An appointment cannot be saved when the end date or time occurs before the start date or time.
+
+{% tabs %}
+{% highlight xaml tabtitle="XAML"%}
+<ContentPage   
+    . . .
+    xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
+    <scheduler:SfScheduler x:Name="scheduler"
+                           View="Day"
+                           AppointmentEditorMode="Add,Edit">
+    </scheduler:SfScheduler>
+</ContentPage>
+{% endhighlight %}
+{% highlight c# tabtitle="C#" hl_lines="11" %}
+using Syncfusion.Maui.Scheduler;
+. . .
+public partial class MainPage : ContentPage
+{
+    public MainPage()
+    {
+        InitializeComponent();
+
+        scheduler.EditorValidation = new SchedulerAppointmentEditorValidation()
+        {
+            EndTimeBeforeStartTimeErrorMessage = "End time must be later than start time."
+        };
+    }
+}
+{% endhighlight %}
+{% endtabs %}
 
 ## Customize the appointment editor using template
 

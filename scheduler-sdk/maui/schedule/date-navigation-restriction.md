@@ -366,8 +366,10 @@ public partial class MainPage : ContentPage
         this.Scheduler.AllowedViewOrder = new List<SchedulerViews>()
         {
             SchedulerViews.Month,
-            SchedulerViews.Day,
+            SchedulerViews.Agenda,
             SchedulerViews.Week,
+            SchedulerViews.WorkWeek,
+            SchedulerViews.Day,
         };
     }
 }
@@ -381,6 +383,8 @@ N>
 - Duplicate entries in AllowedViewOrder are ignored.
 - If AllowedViewOrder is null or empty, the default view order is used.
 - To update the order, assign a new IList<SchedulerViews> collection to the AllowedViewOrder property.
+
+![Customize-Allowed-Views-Order-In-.NET-MAUI-SfScheduler](images/date-navigation-restriction/customize-allowed-view-order-in-.net-maui-scheduler.png)
 
 ### Enable or disable swipe navigation 
 

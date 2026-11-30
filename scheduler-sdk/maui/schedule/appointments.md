@@ -1211,20 +1211,22 @@ The `CellRightPadding` property of [DaysView](https://help.syncfusion.com/cr/mau
 {% tabs %}
 {% highlight xaml tabtitle="MainPage.xaml" hl_lines="4" %}
 
-<scheduler:SfScheduler x:Name="Scheduler" View="Week">
+<scheduler:SfScheduler x:Name="Scheduler" View="WorkWeek">
     <scheduler:SfScheduler.DaysView>
-        <scheduler:SchedulerDaysView CellRightPadding="30" />
+        <scheduler:SchedulerDaysView CellRightPadding="75" />
     </scheduler:SfScheduler.DaysView>
 </scheduler:SfScheduler>
 
 {% endhighlight %}
 {% highlight c# tabtitle="MainPage.xaml.cs" hl_lines="2" %}
 
-this.Scheduler.View = SchedulerView.Week;
-this.Scheduler.DaysView.CellRightPadding = 30;
+this.Scheduler.View = SchedulerView.WorkWeek;
+this.Scheduler.DaysView.CellRightPadding = 75;
 
 {% endhighlight %}
 {% endtabs %}
+
+![Cell-Right-Padding-in-Days-View-.NET-MAUI-SfScheduler](images/appointments/cell-right-padding-in-days-view.png)
 
 ### Cell bottom padding in timeline views
 
@@ -1235,7 +1237,7 @@ The `CellBottomPadding` property of [TimelineView](https://help.syncfusion.com/c
 
 <scheduler:SfScheduler x:Name="Scheduler" View="TimelineWeek">
     <scheduler:SfScheduler.TimelineView>
-        <scheduler:SchedulerTimelineView CellBottomPadding="15" />
+        <scheduler:SchedulerTimelineView CellBottomPadding="75" />
     </scheduler:SfScheduler.TimelineView>
 </scheduler:SfScheduler>
 
@@ -1243,12 +1245,12 @@ The `CellBottomPadding` property of [TimelineView](https://help.syncfusion.com/c
 {% highlight c# tabtitle="MainPage.xaml.cs" hl_lines="2" %}
 
 this.Scheduler.View = SchedulerView.TimelineWeek;
-this.Scheduler.TimelineView.CellBottomPadding = 15;
+this.Scheduler.TimelineView.CellBottomPadding = 75;
 
 {% endhighlight %}
 {% endtabs %}
 
-N> The padding also applies to all-day appointments in the `Day`, `Week`, and `WorkWeek` views. An invalid value (`NaN` or infinity) falls back to the default.
+![Cell-Bottom-Padding-in-Days-View-.NET-MAUI-SfScheduler](images/appointments/cell-bottom-padding-in-timeline-view.png)
 
 ## Appointment appearance customization
 

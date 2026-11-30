@@ -1081,9 +1081,9 @@ Use the `AppointmentHeight` property of [SchedulerTimelineView](https://help.syn
     . . .
     xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
     <scheduler:SfScheduler x:Name="Scheduler" 
-                           View="TimelineWeek">
+                           View="TimelineMonth">
         <scheduler:SfScheduler.TimelineView>
-            <scheduler:SchedulerTimelineView AppointmentHeight="60" />
+            <scheduler:SchedulerTimelineView AppointmentHeight="75" />
         </scheduler:SfScheduler.TimelineView>
     </scheduler:SfScheduler>
 </ContentPage>
@@ -1099,13 +1099,15 @@ public partial class MainPage : ContentPage
     public MainPage()
     {
         InitializeComponent();
-        scheduler.View = SchedulerView.TimelineWeek;
-        scheduler.TimelineView.AppointmentHeight = 60; 
+        scheduler.View = SchedulerView.TimelineMonth;
+        scheduler.TimelineView.AppointmentHeight = 75; 
     }
 }
 
 {% endhighlight %}
 {% endtabs %}
+
+![Customize-Appointment-Height-in-Timeline-Views-in-.NET-MAUI-SfScheduler](images/timeline-views/customize-appointment-height-in-timeline%20views.png)
 
 ## View header
 

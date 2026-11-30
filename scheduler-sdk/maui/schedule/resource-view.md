@@ -1669,7 +1669,7 @@ The title is displayed in the timeline views (`TimelineDay`, `TimelineWeek`, `Ti
     <scheduler:SfScheduler x:Name="Scheduler" View="TimelineWeek">
         <scheduler:SfScheduler.ResourceView>
             <scheduler:SchedulerResourceView Resources="{Binding Resources}"
-                                            HeaderTitle="Employees"/>
+                                            HeaderTitle="Project details"/>
         </scheduler:SfScheduler.ResourceView>
     </scheduler:SfScheduler>
 
@@ -1685,11 +1685,13 @@ public partial class MainPage : ContentPage
         InitializeComponent();
         this.Scheduler.View = SchedulerView.TimelineWeek;
         this.Scheduler.ResourceView.Resources = Resources;
-        this.Scheduler.ResourceView.HeaderTitle = "Employees";
+        this.Scheduler.ResourceView.HeaderTitle = "Project details";
     }
 }
 {% endhighlight %}
 {% endtabs %}
+
+![Resource-header-title-in-.NET-MAUI-SfScheduler](images/resource-view/resource-header-title.png)
 
 ### Customize header title appearance using style
 
@@ -1707,10 +1709,10 @@ The text style and background of the title can be customized using the `HeaderTi
                 <scheduler:SchedulerResourceView.HeaderTitleStyle>
                     <scheduler:SchedulerTextStyle FontSize="16"
                                                 FontAttributes="Bold"
-                                                TextColor="Black"/>
+                                                TextColor="Purple"/>
                 </scheduler:SchedulerResourceView.HeaderTitleStyle>
                 <scheduler:SchedulerResourceView.HeaderTitleBackground>
-                    <SolidColorBrush Color="LightGray"/>
+                    <SolidColorBrush Color="LightYellow"/>
                 </scheduler:SchedulerResourceView.HeaderTitleBackground>
             </scheduler:SchedulerResourceView>
         </scheduler:SfScheduler.ResourceView>
@@ -1731,13 +1733,15 @@ public partial class MainPage : ContentPage
         {
             FontSize = 16,
             FontAttributes = FontAttributes.Bold,
-            TextColor = Colors.Black
+            TextColor = Colors.Purple
         };
-        this.Scheduler.ResourceView.HeaderTitleBackground = new SolidColorBrush(Colors.LightGray);
+        this.Scheduler.ResourceView.HeaderTitleBackground = new SolidColorBrush(Colors.LightYellow);
     }
 }
 {% endhighlight %}
 {% endtabs %}
+
+![Customize-resource-header-title-using-style-in-.NET-MAUI-SfScheduler](images/resource-view/customize-header-title-using-style.png)
 
 ### Customize header title appearance using DataTemplate
 
@@ -1755,13 +1759,18 @@ N> When `HeaderTitleTemplate` is set, the default title text is not drawn, and `
         <scheduler:SfScheduler.ResourceView>
             <scheduler:SchedulerResourceView HeaderTitle="Employees">
                 <scheduler:SchedulerResourceView.HeaderTitleTemplate>
-                    <DataTemplate>
-                        <Grid BackgroundColor="LightGray">
+                    <DataTemplate x:DataType="x:String">
+                        <Border Margin="8"
+                                Padding="10,4"
+                                Background="DarkViolet"
+                                StrokeThickness="0"> 
                             <Label Text="{Binding}"
-                                FontAttributes="Bold"
-                                HorizontalTextAlignment="Center"
-                                VerticalTextAlignment="Center"/>
-                        </Grid>
+                                   FontSize="14"
+                                   TextColor="White"
+                                   FontAttributes="Bold"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center" /> 
+                        </Border>
                     </DataTemplate>
                 </scheduler:SchedulerResourceView.HeaderTitleTemplate>
             </scheduler:SchedulerResourceView>
@@ -1771,6 +1780,8 @@ N> When `HeaderTitleTemplate` is set, the default title text is not drawn, and `
 </ContentPage>
 {% endhighlight %}
 {% endtabs %}
+
+![Customize-resource-header-title-using-data-template-in-.NET-MAUI-SfScheduler](images/resource-view/customize-header-title-using-data-template.png)
 
 N> The title area uses the existing view header height, so a template taller than this height is clipped.
 
