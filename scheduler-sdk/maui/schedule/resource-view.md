@@ -1656,51 +1656,44 @@ N>
 
 ## Sticky resource rows in timeline views
 
-In timeline views with resources, you can pin chosen resource rows at the top of the view. The pinned rows stay visible while the other resource rows scroll vertically beneath them.
-
-Two properties of [SchedulerResourceView](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SchedulerResourceView.html) control this:
-
-| Property | Type | Default | Description |
-|---|---|---|---|
-| [StickyResourceIds](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SchedulerResourceView.html#Syncfusion_Maui_Scheduler_SchedulerResourceView_StickyResourceIds) | `ObservableCollection<object>` | `null` | The `Id` values of the resources to pin at the top. |
-| [StickyResourceHeight](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SchedulerResourceView.html#Syncfusion_Maui_Scheduler_SchedulerResourceView_StickyResourceHeight) | `double` | `-1` | The total height of the sticky area. |
-
-### Pin resource rows
-
-Add the `Id` of each resource you want to pin to the `StickyResourceIds` property. The ids must match the `Id` of the items in `Resources`.
+Resource rows can be pinned at the top of timeline views by adding their resource IDs to the `StickyResourceIds` collection of `SchedulerResourceView`. The pinned rows remain visible while the other resource rows scroll vertically. The specified IDs must match the IDs of the items in the `Resources` collection.
 
 {% tabs %}
-{% highlight xaml tabtitle="MainPage.xaml" hl_lines="6 7" %}
+{% highlight XAML hl_lines="7 8" %}
 
 <ContentPage
-    . . .
-    xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
-    <scheduler:SfScheduler x:Name="scheduler" View="TimelineWeek">
-        <scheduler:SfScheduler.ResourceView>
-            <scheduler:SchedulerResourceView Resources="{Binding Resources}"
-                                             StickyResourceIds="{Binding StickyIds}"/>
-        </scheduler:SfScheduler.ResourceView>
-    </scheduler:SfScheduler>
+ . . .
+ xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
+
+ <scheduler:SfScheduler x:Name="scheduler" View="TimelineWeek">
+ <scheduler:SfScheduler.ResourceView>
+ <scheduler:SchedulerResourceView
+ Resources="{Binding Resources}"
+ StickyResourceIds="{Binding StickyIds}" />
+ </scheduler:SfScheduler.ResourceView>
+ </scheduler:SfScheduler>
 </ContentPage>
 
 {% endhighlight %}
-{% highlight c# tabtitle="MainPage.xaml.cs" hl_lines="10 11 12 13 14" %}
+{% highlight C# hl_lines="10 11 12 13 14" %}
 
+using System.Collections.ObjectModel;
 using Syncfusion.Maui.Scheduler;
 
 . . .
 public partial class MainPage : ContentPage
 {
-    public MainPage()
-    {
-        InitializeComponent();
-        this.scheduler.View = SchedulerView.TimelineWeek;
-        this.scheduler.ResourceView = new SchedulerResourceView
-        {
-            Resources = resources,
-            StickyResourceIds = new ObservableCollection<object> { "1000", "1002" }
-        };
-    }
+ public MainPage()
+ {
+ InitializeComponent();
+ this.scheduler.View = SchedulerView.TimelineWeek;
+ this.scheduler.ResourceView = new SchedulerResourceView
+ {
+ Resources = resources,
+ StickyResourceIds =
+ new ObservableCollection<object> { "1000", "1002" }
+ };
+ }
 }
 
 {% endhighlight %}

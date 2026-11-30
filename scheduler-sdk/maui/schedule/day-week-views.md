@@ -289,68 +289,49 @@ public partial class MainPage : ContentPage
 
 ## All-day panel scrolling
 
-When a day, week, or work week view has many all-day appointments, the all-day panel can grow and take most of the view. When the panel is expanded, it has a maximum height. If its content is taller, you can scroll the panel vertically, and the time slots below stay visible.
+## All-day panel scrolling
 
-### How it works
-
-* **Collapsed:** The panel shows its collapsed height, and the expander icon expands it. This behavior is unchanged.
-* **Expanded, content fits:** The panel grows to fit all the all-day appointments and does not scroll.
-* **Expanded, content too tall:** The panel height is capped. The cap is the larger of two values: the collapsed height, or the smaller of 6 all-day rows and half of the available height. Scroll the panel vertically to reach the rest of the appointments.
-* **Scroll position:** The offset is kept when the layout is measured again, and it is limited to the content. It resets to the top when the panel no longer needs to scroll.
-* **Touch and click:** Taps and clicks on all-day appointments account for the scroll offset, so they still pick the right appointment.
-
-One row is [AllDayAppointmentHeight](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SchedulerDaysView.html#Syncfusion_Maui_Scheduler_SchedulerDaysView_AllDayAppointmentHeight) plus 1 px. The default `AllDayAppointmentHeight` is 19, so the default cap is 120 px unless half of the available height is smaller.
+The all-day panel supports vertical scrolling when the expanded panel contains more appointments than can be displayed within the available height in the Day, Week, and WorkWeek views. This allows users to access all all-day appointments while keeping the time slots visible. The scrolling behavior is applied automatically and does not require any additional property.
 
 {% tabs %}
-{% highlight xaml tabtitle="MainPage.xaml" hl_lines="6 7" %}
+{% highlight XAML hl_lines="8 9" %}
 
 <ContentPage
-    . . .
-    xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
-    <scheduler:SfScheduler x:Name="scheduler" View="Week">
-        <scheduler:SfScheduler.DaysView>
-            <scheduler:SchedulerDaysView ShowAllDay="True"
-                                         AllDayAppointmentHeight="22"/>
-        </scheduler:SfScheduler.DaysView>
-    </scheduler:SfScheduler>
+ . . .
+ xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
+
+ <scheduler:SfScheduler x:Name="scheduler"
+ View="Week">
+ <scheduler:SfScheduler.DaysView>
+ <scheduler:SchedulerDaysView
+ ShowAllDay="True"
+ AllDayAppointmentHeight="22" />
+ </scheduler:SfScheduler.DaysView>
+ </scheduler:SfScheduler>
 </ContentPage>
 
 {% endhighlight %}
-{% highlight c# tabtitle="MainPage.xaml.cs" hl_lines="10 11" %}
+{% highlight C# hl_lines="10 11" %}
 
 using Syncfusion.Maui.Scheduler;
 
 . . .
 public partial class MainPage : ContentPage
 {
-    public MainPage()
-    {
-        InitializeComponent();
-        this.scheduler.View = SchedulerView.Week;
-        this.scheduler.DaysView.ShowAllDay = true;
-        this.scheduler.DaysView.AllDayAppointmentHeight = 22;
-    }
+ public MainPage()
+ {
+ InitializeComponent();
+ scheduler.View = SchedulerView.Week;
+ scheduler.DaysView.ShowAllDay = true;
+ scheduler.DaysView.AllDayAppointmentHeight = 22;
+ this.Content = scheduler;
+ }
 }
 
 {% endhighlight %}
 {% endtabs %}
 
 ![all day panel scrolling in .NET MAUI Scheduler.](images/day-week-views/all-day-panel-scrolling.gif)
-
-When expanded, the panel scrolls if its appointments exceed the height cap. The cap depends on the collapsed panel height, the available view height, and `AllDayAppointmentHeight`.
-
-N>
-* No property is needed. The behavior is automatic, and there is no public option to turn it on or off or to set the maximum height.
-* It applies to the day, week, and work week views, and to the horizontal resource layout on Windows and macOS.
-* The [ShowAllDay](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SchedulerDaysView.html#Syncfusion_Maui_Scheduler_SchedulerDaysView_ShowAllDay) property must be `true` (the default) for the all-day panel to appear.
-
-### Related properties
-
-| Property | Default | Description |
-|---|---|---|
-| `SchedulerDaysView.ShowAllDay` | `true` | Shows or hides the all-day panel. When it is `false`, the panel takes no height. |
-| `SchedulerDaysView.AllDayAppointmentHeight` | `19` | The height of each all-day appointment row. It also sets the scroll cap. |
-| `SchedulerDaysView.AllDayAppointmentTemplate` | `null` | A custom template for all-day appointments. |
 
 ## Display spanned appointments in time slots
 
@@ -1040,61 +1021,48 @@ The current time indicator color is applied only when the `ShowCurrentTimeIndica
 
 ### Current time indicator options
 
-The [CurrentTimeIndicatorSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SfScheduler.html#Syncfusion_Maui_Scheduler_SfScheduler_CurrentTimeIndicatorSettings) property of [SfScheduler](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SfScheduler.html) (type [SchedulerCurrentTimeIndicator](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SchedulerCurrentTimeIndicator.html)) customizes how the current time indicator behaves. It applies to the views that have a time scale: day, week, work week, and timeline day, timeline week, and timeline work week.
+The `CurrentTimeIndicatorSettings` property of `SfScheduler` allows you to customize the behavior of the current time indicator in the day, week, workweek, timeline day, timeline week, and timeline workweek views.
 
-N>
-* The settings in this section do not turn the indicator on or off, and they do not change its color. Use the `ShowCurrentTimeIndicator` and `CurrentTimeIndicatorBrush` properties of the time slot view settings (for example, `DaysView` and `TimelineView`) for that, as described in the preceding sections.
-* The following options take effect only when the indicator is visible.
-
-| Property | Type | Default | Description |
-|---|---|---|---|
-| `ShowTime` | `bool` | `false` | Shows the current time as a label in the time ruler at the indicator position. |
-| `ShowPreviousDates` | `bool` | `false` | Extends the indicator as a dashed line over the earlier visible dates. |
-| `OnTop` | `bool` | `true` | Draws the indicator above the appointments. Set it to `false` to draw it below them. |
+N> These settings take effect only when the current time indicator is visible. Use the `ShowCurrentTimeIndicator` and `CurrentTimeIndicatorBrush` properties of `DaysView` or `TimelineView` to control its visibility and color.
 
 #### Show time
 
-Set the `ShowTime` property to `true` to show the current time as a label in the time ruler at the indicator position.
-
-* The time ruler label of the current time slot is hidden while the current time label is shown.
-* Any other ruler label that would overlap the current time label is hidden too.
-* The label is shown only when the current date is one of the visible dates.
-* The time is converted to the scheduler's `TimeZone`.
-* The label's text color comes from the theme. If the theme does not set one, black or white is chosen so that the text stays readable on the label fill.
+The current time can be displayed as a label in the time ruler by setting the `ShowTime` property of `CurrentTimeIndicatorSettings` to `true`.
 
 {% tabs %}
-{% highlight XAML tabtitle="MainPage.xaml" hl_lines="6 7 8" %}
+{% highlight XAML hl_lines="7" %}
 
-<ContentPage   
-    . . .
-    xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
-    <scheduler:SfScheduler x:Name="scheduler" 
-                           View="Week">
-        <scheduler:SfScheduler.CurrentTimeIndicatorSettings>
-            <scheduler:SchedulerCurrentTimeIndicator ShowTime="True" />
-        </scheduler:SfScheduler.CurrentTimeIndicatorSettings>
-    </scheduler:SfScheduler>
+<ContentPage 
+ . . .
+ xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
+
+ <scheduler:SfScheduler x:Name="scheduler" 
+ View="Week">
+ <scheduler:SfScheduler.CurrentTimeIndicatorSettings>
+ <scheduler:SchedulerCurrentTimeIndicator ShowTime="True" />
+ </scheduler:SfScheduler.CurrentTimeIndicatorSettings>
+ </scheduler:SfScheduler>
 </ContentPage>
 
 {% endhighlight %}
-{% highlight C# tabtitle="MainPage.xaml.cs" hl_lines="11 12 13 14" %}
+{% highlight C# hl_lines="11 12 13 14" %}
 
 using Syncfusion.Maui.Scheduler;
 
 . . .
 public partial class MainPage : ContentPage
 {
-    public MainPage()
-    {
-        InitializeComponent();
-        SfScheduler scheduler = new SfScheduler();
-        scheduler.View = SchedulerView.Week;
-        scheduler.CurrentTimeIndicatorSettings = new SchedulerCurrentTimeIndicator
-        {
-            ShowTime = true
-        };
-        this.Content = scheduler;
-    }
+ public MainPage()
+ {
+ InitializeComponent();
+ SfScheduler scheduler = new SfScheduler();
+ scheduler.View = SchedulerView.Week;
+ scheduler.CurrentTimeIndicatorSettings = new SchedulerCurrentTimeIndicator
+ {
+ ShowTime = true
+ };
+ this.Content = scheduler;
+ }
 }
 
 {% endhighlight %}
@@ -1104,41 +1072,42 @@ public partial class MainPage : ContentPage
 
 #### Show previous dates
 
-Set the `ShowPreviousDates` property to `true` to extend the indicator as a dashed line over the earlier visible dates. By default, the indicator is drawn only on the current date.
+The current time indicator can be extended as a dashed line over the earlier visible dates by setting the `ShowPreviousDates` property of `CurrentTimeIndicatorSettings` to `true`. By default, the indicator is displayed only on the current date.
 
 {% tabs %}
-{% highlight XAML tabtitle="MainPage.xaml" hl_lines="6 7 8" %}
+{% highlight XAML hl_lines="7" %}
 
-<ContentPage   
-    . . .
-    xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
-    <scheduler:SfScheduler x:Name="scheduler" 
-                           View="Week">
-        <scheduler:SfScheduler.CurrentTimeIndicatorSettings>
-            <scheduler:SchedulerCurrentTimeIndicator ShowPreviousDates="True" />
-        </scheduler:SfScheduler.CurrentTimeIndicatorSettings>
-    </scheduler:SfScheduler>
+<ContentPage 
+ . . .
+ xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
+
+ <scheduler:SfScheduler x:Name="scheduler" 
+ View="Week">
+ <scheduler:SfScheduler.CurrentTimeIndicatorSettings>
+ <scheduler:SchedulerCurrentTimeIndicator ShowPreviousDates="True" />
+ </scheduler:SfScheduler.CurrentTimeIndicatorSettings>
+ </scheduler:SfScheduler>
 </ContentPage>
 
 {% endhighlight %}
-{% highlight C# tabtitle="MainPage.xaml.cs" hl_lines="11 12 13 14" %}
+{% highlight C# hl_lines="11 12 13 14" %}
 
 using Syncfusion.Maui.Scheduler;
 
 . . .
 public partial class MainPage : ContentPage
 {
-    public MainPage()
-    {
-        InitializeComponent();
-        SfScheduler scheduler = new SfScheduler();
-        scheduler.View = SchedulerView.Week;
-        scheduler.CurrentTimeIndicatorSettings = new SchedulerCurrentTimeIndicator
-        {
-            ShowPreviousDates = true
-        };
-        this.Content = scheduler;
-    }
+ public MainPage()
+ {
+ InitializeComponent();
+ SfScheduler scheduler = new SfScheduler();
+ scheduler.View = SchedulerView.Week;
+ scheduler.CurrentTimeIndicatorSettings = new SchedulerCurrentTimeIndicator
+ {
+ ShowPreviousDates = true
+ };
+ this.Content = scheduler;
+ }
 }
 
 {% endhighlight %}
@@ -1148,41 +1117,42 @@ public partial class MainPage : ContentPage
 
 #### Draw the indicator on top of appointments
 
-The `OnTop` property is `true` by default, so the indicator is drawn above the appointments. Set it to `false` to draw the indicator below the appointments.
+The current time indicator can be drawn below the appointments by setting the `OnTop` property of `CurrentTimeIndicatorSettings` to `false`. By default, the indicator is drawn above the appointments.
 
 {% tabs %}
-{% highlight XAML tabtitle="MainPage.xaml" hl_lines="6 7 8" %}
+{% highlight XAML hl_lines="7" %}
 
-<ContentPage   
-    . . .
-    xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
-    <scheduler:SfScheduler x:Name="scheduler" 
-                           View="Week">
-        <scheduler:SfScheduler.CurrentTimeIndicatorSettings>
-            <scheduler:SchedulerCurrentTimeIndicator OnTop="False" />
-        </scheduler:SfScheduler.CurrentTimeIndicatorSettings>
-    </scheduler:SfScheduler>
+<ContentPage 
+ . . .
+ xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
+
+ <scheduler:SfScheduler x:Name="scheduler" 
+ View="Week">
+ <scheduler:SfScheduler.CurrentTimeIndicatorSettings>
+ <scheduler:SchedulerCurrentTimeIndicator OnTop="False" />
+ </scheduler:SfScheduler.CurrentTimeIndicatorSettings>
+ </scheduler:SfScheduler>
 </ContentPage>
 
 {% endhighlight %}
-{% highlight C# tabtitle="MainPage.xaml.cs" hl_lines="11 12 13 14" %}
+{% highlight C# hl_lines="11 12 13 14" %}
 
 using Syncfusion.Maui.Scheduler;
 
 . . .
 public partial class MainPage : ContentPage
 {
-    public MainPage()
-    {
-        InitializeComponent();
-        SfScheduler scheduler = new SfScheduler();
-        scheduler.View = SchedulerView.Week;
-        scheduler.CurrentTimeIndicatorSettings = new SchedulerCurrentTimeIndicator
-        {
-            OnTop = false
-        };
-        this.Content = scheduler;
-    }
+ public MainPage()
+ {
+ InitializeComponent();
+ SfScheduler scheduler = new SfScheduler();
+ scheduler.View = SchedulerView.Week;
+ scheduler.CurrentTimeIndicatorSettings = new SchedulerCurrentTimeIndicator
+ {
+ OnTop = false
+ };
+ this.Content = scheduler;
+ }
 }
 
 {% endhighlight %}
