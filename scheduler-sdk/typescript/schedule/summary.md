@@ -30,16 +30,6 @@ In vertical Day, Week, and Work Week views, a summary row cell aligns with each 
 
 Use `template` to customize cells, `labelTemplate` for the row or column label, and `totalTemplate` for the grand total at the corner where the row and column meet. The `eventData` argument of `renderSummaryCell` contains the raw event records after recurrence expansion, timezone processing, and filtering; it is empty in `Initial` mode.
 
-```ts
-renderSummaryCell: (args: RenderSummaryCellEventArgs) => {
-    if (args.mode === 'Initial') {
-        args.text = 'Loading';
-        return;
-    }
-    args.text = `${args.eventData.length} events`;
-}
-```
-
 The following sample enables both summaries in the vertical Week and Timeline Week views. Switch views to see the layout in both orientations.
 
 {% tabs %}
