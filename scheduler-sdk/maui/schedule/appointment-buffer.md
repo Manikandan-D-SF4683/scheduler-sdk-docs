@@ -159,7 +159,7 @@ The binding context of the template is `SchedulerBufferInfo`, which has the foll
 | `Resource` | The resource of the lane in which the buffer is drawn in resource views; otherwise `null`. |
 
 {% tabs %}
-{% highlight xaml tabtitle="MainPage.xaml"}
+{% highlight xaml tabtitle="MainPage.xaml" %}
 <ContentPage   
     . . .
     xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler"
