@@ -56,7 +56,7 @@ A value other than `Exact` or `Slot` is ignored with a console warning, and the 
 
 ## Configure through eventSettings
 
-Set [`placement`](https://ej2.syncfusion.com/documentation/api/schedule/eventSettings#placement) in [`eventSettings`](https://ej2.syncfusion.com/documentation/api/schedule/eventSettings) to use one mode in all supported views. The following example sets `Exact` for Timeline Week, Timeline Month, and Month. Timeline Month would use `Slot` by default. The appointments last 4 hours, 8 hours, 12 hours, 30 hours, a full day, and several days, so the difference from `Slot` is easy to see.
+Set [`placement`](https://ej2.syncfusion.com/documentation/api/schedule/eventSettings#placement) in [`eventSettings`](https://ej2.syncfusion.com/documentation/api/schedule/eventSettings) to use one mode in all supported views. The following example sets `Exact` for Timeline Week, Timeline Month, and Month.
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}
@@ -74,7 +74,7 @@ Set [`placement`](https://ej2.syncfusion.com/documentation/api/schedule/eventSet
 
 ## Configure through views
 
-Set [`eventPlacement`](https://ej2.syncfusion.com/documentation/api/schedule/views#eventplacement) in a [`views`](https://ej2.syncfusion.com/documentation/api/schedule/views) object to change the mode for that view only. The view value overrides `eventSettings.placement`. The following example uses `Slot` in Timeline Week and `Exact` in Timeline Month. The Month view keeps its default.
+Set [`eventPlacement`](https://ej2.syncfusion.com/documentation/api/schedule/views#eventplacement) in a [`views`](https://ej2.syncfusion.com/documentation/api/schedule/views) object to change the mode for that view only. The view value overrides `eventSettings.placement`. The following example `Exact` in Timeline Month. The Month and Timeline Week view keeps its default.
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}
@@ -92,7 +92,7 @@ Set [`eventPlacement`](https://ej2.syncfusion.com/documentation/api/schedule/vie
 
 ## Inspect exact timings with tooltips
 
-Timeline Month shows each day as one cell. In this view, a short appointment can look almost the same in `Exact` and `Slot` placement, and its size does not show the exact start and end time. To read the real timings, set [`enableTooltip`](https://ej2.syncfusion.com/documentation/api/schedule/eventSettings#enabletooltip) to `true` in `eventSettings`.
+When using `Exact` placement with shorter-duration appointments, it can be difficult to determine the precise start and end times directly from the appointment element. To view the exact timing details, enable the tooltip support using [`enableTooltip`](https://ej2.syncfusion.com/documentation/api/schedule/eventSettings#enabletooltip) in `eventSettings`.
 
 ```js
 eventSettings: {
@@ -101,7 +101,7 @@ eventSettings: {
 }
 ```
 
-Point to an appointment to see its start and end time. While you drag or resize an appointment, the tooltip shows the updated start and end time. This helps most with `Exact` placement, because you can confirm the time changes as you move or resize the appointment inside a day cell.
+Point to an appointment to view its exact start and end times. During drag-and-drop and resize operations, the tooltip also displays the updated timing values in real time. This is especially useful with Exact placement, where appointments are positioned according to their actual duration and timing.
 
 ## View-specific behavior
 
@@ -113,7 +113,6 @@ Point to an appointment to see its start and end time. While you drag or resize 
 ## Limitations
 
 - Views other than the supported ones return no placement and ignore both properties.
-- Narrow columns can make short `Exact` appointments hard to read. Increase [`cellWidth`](https://ej2.syncfusion.com/documentation/api/schedule/views#cellwidth) or switch to `Slot`.
 
 ## See Also
 
