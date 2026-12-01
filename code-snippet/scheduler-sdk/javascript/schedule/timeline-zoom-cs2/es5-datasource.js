@@ -1,28 +1,11 @@
+var year = new Date().getFullYear();
+
 var scheduleData = [
-    {
-        Id: 1,
-        Subject: 'Explosion of Betelgeuse Star',
-        StartTime: new Date(2018, 1, 11, 9, 30),
-        EndTime: new Date(2018, 1, 11, 11, 0)
-    }, {
-        Id: 2,
-        Subject: 'Thule Air Crash Report',
-        StartTime: new Date(2018, 1, 12, 12, 0),
-        EndTime: new Date(2018, 1, 12, 14, 0)
-    }, {
-        Id: 3,
-        Subject: 'Blue Moon Eclipse',
-        StartTime: new Date(2018, 1, 13, 9, 30),
-        EndTime: new Date(2018, 1, 13, 11, 0)
-    }, {
-        Id: 4,
-        Subject: 'Meteor Showers in 2018',
-        StartTime: new Date(2018, 1, 14, 13, 0),
-        EndTime: new Date(2018, 1, 14, 14, 30)
-    }, {
-        Id: 5,
-        Subject: 'Milky Way as Melting pot',
-        StartTime: new Date(2018, 1, 15, 12, 0),
-        EndTime: new Date(2018, 1, 15, 14, 0)
-    }
+    { Id: 1, Subject: 'Kickoff', StartTime: new Date(year, 0, 2, 9, 0), EndTime: new Date(year, 0, 2, 10, 30) },
+    { Id: 2, Subject: 'Design Review', StartTime: new Date(year, 0, 5, 13, 15), EndTime: new Date(year, 0, 5, 14, 45) },
+    { Id: 3, Subject: 'Sprint Planning', StartTime: new Date(year, 0, 7, 9, 15), EndTime: new Date(year, 0, 7, 10, 45) },
+    { Id: 4, Subject: 'Team Sync', StartTime: new Date(year, 0, 7, 11, 0), EndTime: new Date(year, 0, 7, 12, 0) },
+    { Id: 5, Subject: 'Client Call', StartTime: new Date(year, 0, 8, 14, 0), EndTime: new Date(year, 0, 8, 15, 30) },
+    { Id: 6, Subject: 'Retrospective', StartTime: new Date(year, 0, 12, 10, 0), EndTime: new Date(year, 0, 12, 11, 30) },
+    { Id: 7, Subject: 'Release Check', StartTime: new Date(year, 0, 15, 9, 0), EndTime: new Date(year, 0, 15, 10, 0) }
 ];

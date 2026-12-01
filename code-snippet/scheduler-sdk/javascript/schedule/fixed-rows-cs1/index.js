@@ -3,9 +3,9 @@ ej.schedule.Schedule.Inject(ej.schedule.FixedRows);
 var scheduleObj = new ej.schedule.Schedule({
     width: '100%',
     height: '550px',
-    selectedDate: new Date(2018, 3, 2),
-    currentView: 'TimelineWeek',
-    views: ['TimelineDay', 'TimelineWeek'],
+    selectedDate: new Date(new Date().getFullYear(), 0, 7),
+    currentView: 'TimelineDay',
+    views: ['TimelineDay', 'TimelineMonth'],
     group: {
         resources: ['Buildings', 'Rooms'],
         fixedRows: { enable: true }

@@ -9,7 +9,7 @@ var zoomLevels = [
 var scheduleObj = new ej.schedule.Schedule({
     width: '100%',
     height: '550px',
-    selectedDate: new Date(2018, 1, 15),
+    selectedDate: new Date(new Date().getFullYear(), 0, 7),
     zoomLevels: zoomLevels,
     eventSettings: { dataSource: scheduleData },
     actionComplete: function (args) {

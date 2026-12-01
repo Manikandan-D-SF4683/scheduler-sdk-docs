@@ -32,7 +32,7 @@ Each preset supports these fields:
 
 The Scheduler skips a preset and logs a console warning when it has no `key`, repeats a `key`, or uses an `option` that is not a Timeline view. `TimelineYear` presets without `orientation: 'Vertical'` are also skipped.
 
-The following example defines Month, Week, and Day presets and starts on the Week preset.
+The following example defines Month, Week, and Day presets and starts on the Month preset.
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}

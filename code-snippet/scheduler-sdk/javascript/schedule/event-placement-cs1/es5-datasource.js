@@ -1,23 +1,11 @@
+var year = new Date().getFullYear();
+
 var scheduleData = [
-    {
-        Id: 1,
-        Subject: 'Morning stand-up',
-        StartTime: new Date(2018, 1, 12, 9, 15),
-        EndTime: new Date(2018, 1, 12, 10, 45)
-    }, {
-        Id: 2,
-        Subject: 'Workshop',
-        StartTime: new Date(2018, 1, 13, 13, 0),
-        EndTime: new Date(2018, 1, 13, 17, 30)
-    }, {
-        Id: 3,
-        Subject: 'Release window',
-        StartTime: new Date(2018, 1, 14, 18, 0),
-        EndTime: new Date(2018, 1, 15, 6, 0)
-    }, {
-        Id: 4,
-        Subject: 'Planning',
-        StartTime: new Date(2018, 1, 15, 11, 20),
-        EndTime: new Date(2018, 1, 15, 12, 10)
-    }
+    { Id: 1, Subject: 'Kickoff', StartTime: new Date(year, 0, 2, 9, 0), EndTime: new Date(year, 0, 2, 10, 30) },
+    { Id: 2, Subject: 'Design Review', StartTime: new Date(year, 0, 5, 13, 15), EndTime: new Date(year, 0, 5, 14, 45) },
+    { Id: 3, Subject: 'Sprint Planning', StartTime: new Date(year, 0, 7, 9, 15), EndTime: new Date(year, 0, 7, 10, 45) },
+    { Id: 4, Subject: 'Team Sync', StartTime: new Date(year, 0, 7, 11, 0), EndTime: new Date(year, 0, 7, 12, 0) },
+    { Id: 5, Subject: 'Client Call', StartTime: new Date(year, 0, 8, 14, 0), EndTime: new Date(year, 0, 8, 15, 30) },
+    { Id: 6, Subject: 'Retrospective', StartTime: new Date(year, 0, 12, 10, 0), EndTime: new Date(year, 0, 12, 11, 30) },
+    { Id: 7, Subject: 'Release Check', StartTime: new Date(year, 0, 15, 9, 0), EndTime: new Date(year, 0, 15, 10, 0) }
 ];
