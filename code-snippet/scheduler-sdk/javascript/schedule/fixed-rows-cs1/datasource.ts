@@ -8,7 +8,7 @@ export let rooms: Object[] = [
     { Text: 'North 1', Id: 11, BuildingId: 1, Color: '#cb6bb2' },
     { Text: 'North 2', Id: 12, BuildingId: 1, Color: '#cb6bb2' },
     { Text: 'South 1', Id: 21, BuildingId: 2, Color: '#56ca85' },
-    { Text: 'South 2', Id: 22, BuildingId: 2, Color: '#56ca85', Fixed: true },
+    { Text: 'South 2', Id: 22, BuildingId: 2, Color: '#56ca85' },
     { Text: 'East 1', Id: 31, BuildingId: 3, Color: '#1aaa55' },
     { Text: 'East 2', Id: 32, BuildingId: 3, Color: '#1aaa55' }
 ];

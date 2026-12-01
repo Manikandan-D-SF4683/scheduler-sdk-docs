@@ -527,69 +527,6 @@ You can manually scroll to a specific resource on the Scheduler using the [`scro
 
 {% previewsample "https://helpstaging.syncfusion.com/code-snippet/scheduler-sdk/javascript/schedule/scroll-to-resource-cs1" %}
 
-## Fixed rows
-
-Fixed rows keep selected resource rows at the top of a timeline view while the other rows scroll. The feature applies to Timeline Day, Timeline Week, Timeline Work Week, Timeline Month, and vertical Timeline Year views. Inject the `FixedRows` module to use it.
-
-Enable the region with [`fixedRows.enable`](https://ej2.syncfusion.com/documentation/api/schedule/group#fixedrows) inside [`group`](https://ej2.syncfusion.com/documentation/api/schedule/group). Set this on the view when each view needs its own setting. When `enable` is `false`, the fixed state is kept but the rows scroll with the others. At least one resource row must remain in the scrolling region, so the last scrolling row cannot be pinned.
-
-[`fixedRows.showSeparator`](https://ej2.syncfusion.com/documentation/api/schedule/group#fixedrows) shows a separator between the two regions while at least one fixed row is visible. The default is `true`. Replace that strip with one of these templates:
-
-| Template | Description |
-|----------|-------------|
-| `separatorTemplate` | Renders one full-width row in place of the plain separator. |
-| `separatorPanelTemplate` | Renders the part under the resource column. This part does not scroll horizontally. |
-| `separatorTimeTemplate` | Renders the part under the time slots. This part scrolls with the time axis. |
-
-Use either `separatorTemplate` or the panel and time templates. The template data includes `count`, the number of fixed rows.
-
-Mark the rows that start in the fixed region with the resource [`fixedField`](https://ej2.syncfusion.com/documentation/api/schedule/resources#fixedfield). The default field name is `Fixed`. Pinning a parent resource pins its child rows as one block. A child row can also be pinned on its own. Only the root of a pinned block can be unpinned.
-
-The resource header template receives the pin state of the row:
-
-| Field | Description |
-|-------|-------------|
-| `isFixed` | `true` when the row is in the fixed region. |
-| `fixedIndex` | Zero-based position of the row in the fixed region. |
-| `canPin` | `true` when the row can be pinned now. |
-| `canUnpin` | `true` when the row is the root of a pinned block and can be unpinned. |
-| `path` | Names of the ancestor resources, outermost first. |
-| `pin` | Pins the row and its child rows. |
-| `unpin` | Returns the pinned block to the scrolling region. |
-
-[`getFixedResources`](https://ej2.syncfusion.com/documentation/api/schedule#getfixedresources) returns the resources in the fixed region, in region order. It returns an empty array when the active view is not a timeline view, when `fixedRows.enable` is `false`, or when the `FixedRows` module is not injected.
-
-Pinning and unpinning raise [`actionBegin`](https://ej2.syncfusion.com/documentation/api/schedule#actionbegin) and [`actionComplete`](https://ej2.syncfusion.com/documentation/api/schedule#actioncomplete). Cancel the begin event to leave the fixed state unchanged.
-
-| `requestType` | When it is raised |
-|---------------|-------------------|
-| `resourceFix` / `resourceFixed` | Before and after a row is pinned. |
-| `resourceUnfix` / `resourceUnfixed` | Before and after a block returns to the scrolling region. |
-
-The event arguments are:
-
-| Argument | Description |
-|----------|-------------|
-| `fixedResources` | Resources affected by this change. |
-| `fixedIndex` | Zero-based position in the fixed region after the change. |
-| `previousFixedResources` | Fixed list before the change, in region order. |
-| `currentFixedResources` | Fixed list after the change, in region order. |
-| `cause` | `user` for a pin or unpin action, or `dataRefresh` when the fixed field changes in the resource data. |
-| `isUserInitiated` | `false` when the change comes from a data refresh. |
-
-The example below pins the North building and the South 2 room from the resource data, and pins or unpins a row from its header.
-
-{% tabs %}
-{% highlight js tabtitle="index.js" %}
-{% include code-snippet/scheduler-sdk/javascript/schedule/fixed-rows-cs1/index.js %}
-{% endhighlight %}
-{% highlight html tabtitle="index.html" %}
-{% include code-snippet/scheduler-sdk/javascript/schedule/fixed-rows-cs1/index.html %}
-{% endhighlight %}
-{% endtabs %}
-
-{% previewsample "https://helpstaging.syncfusion.com/code-snippet/scheduler-sdk/javascript/schedule/fixed-rows-cs1" %}
-
 ## Compact view in mobile
 
 Although the Scheduler views are designed with responsiveness for mobile devices in mind, however when using Scheduler with multiple resources, it is difficult to view all resources and their relevant events at once on mobile devices. Therefore, a new compact mode has been introduced specifically for displaying multiple resources of the Scheduler on mobile devices. By default, this mode is enabled when using Scheduler with multiple resources on mobile devices. To disable this compact mode, set `false` to the [`enableCompactView`](https://ej2.syncfusion.com/documentation/api/schedule/group#enablecompactview) option within the [`group`](https://ej2.syncfusion.com/documentation/api/schedule/group) property. Disabling this option displays the exact desktop mode of Scheduler view on mobile devices.

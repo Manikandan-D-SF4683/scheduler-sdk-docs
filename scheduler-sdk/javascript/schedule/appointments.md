@@ -334,33 +334,6 @@ In addition to default Scheduler fields, any number of custom fields can be incl
 
 {% previewsample "https://helpstaging.syncfusion.com/code-snippet/scheduler-sdk/javascript/schedule/event-cs10" %}
 
-## Event placement
-
-Event placement decides how an appointment is drawn inside a day cell. Set [`placement`](https://ej2.syncfusion.com/documentation/api/schedule/eventSettings#placement) on [`eventSettings`](https://ej2.syncfusion.com/documentation/api/schedule/eventSettings). To use a different mode in one view, set [`eventPlacement`](https://ej2.syncfusion.com/documentation/api/schedule/views#eventplacement) on that view. The view value takes precedence.
-
-| Value | Behavior |
-|-------|----------|
-| `Exact` | Positions and sizes the appointment from its start and end time inside the cell. |
-| `Slot` | Makes the appointment fill every slot it touches. |
-
-The setting applies to the timeline views and the Month view. Other views ignore it. When it is not set, Timeline Day, Timeline Week, and Timeline Work Week views that show a time scale use `Exact`. Timeline Month, Timeline Year, Month, and timeline views with the time scale hidden use `Slot`. A value other than `Exact` or `Slot` is ignored and the view default is used.
-
-With `Exact`, drag and resize follow the same time position inside the cell. The example below starts in Timeline Week with `Exact` and switches the mode from the radio buttons.
-
-{% tabs %}
-{% highlight js tabtitle="index.js" %}
-{% include code-snippet/scheduler-sdk/javascript/schedule/event-placement-cs1/index.js %}
-{% endhighlight %}
-{% highlight html tabtitle="index.html" %}
-{% include code-snippet/scheduler-sdk/javascript/schedule/event-placement-cs1/index.html %}
-{% endhighlight %}
-{% highlight html tabtitle="es5-datasource.js" %}
-{% include code-snippet/scheduler-sdk/javascript/schedule/event-placement-cs1/es5-datasource.js %}
-{% endhighlight %}
-{% endtabs %}
-
-{% previewsample "https://helpstaging.syncfusion.com/code-snippet/scheduler-sdk/javascript/schedule/event-placement-cs1" %}
-
 ## Customize the order of the overlapping events
 
 By default, the Scheduler renders overlapping events based on their start and end times. The order of overlapping events can be customized using the [`sortComparer`](../api/schedule/eventSettings#sortcomparer) property within the [`eventSettings`](../api/schedule/eventSettings) property. The following code example demonstrates how to sort appointments based on a custom field:
