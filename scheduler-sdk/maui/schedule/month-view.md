@@ -285,7 +285,7 @@ public partial class MainPage : ContentPage
 
 ## Render appointments based on start and end times in month view
 
-Appointments in the month view can be positioned and sized based on their start and end times by setting the `RenderAppointmentsBasedOnTime` property of `MonthView` to `true`. By default, the value is `false`, and appointments are displayed across the full width of the corresponding day cells.
+Appointments in the month view can be positioned and sized based on their start and end times by setting the `RenderAppointmentsBasedOnTime` property of `MonthView` to `true`. By default, the value is `false`, and appointments are displayed across the full width of the corresponding day cells. This property works only when the [AppointmentDisplayMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SchedulerMonthView.html#Syncfusion_Maui_Scheduler_SchedulerMonthView_AppointmentDisplayMode) is set to `Text`. With the `None` or `Indicator` display mode, appointments are not positioned by their start and end times.
 
 {% tabs %}
 {% highlight XAML hl_lines="9 10" %}

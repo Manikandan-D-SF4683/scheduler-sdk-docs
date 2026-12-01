@@ -1019,9 +1019,9 @@ The current time indicator color is applied only when the `ShowCurrentTimeIndica
 
 ### Current time indicator options
 
-The `CurrentTimeIndicatorSettings` property of `SfScheduler` allows you to customize the behavior of the current time indicator in the day, week, workweek, timeline day, timeline week, and timeline workweek views.
+The `CurrentTimeIndicatorSettings` property of `SfScheduler` allows you to customize the behavior of the current time indicator in the day, week, and workweek views.
 
-N> These settings take effect only when the current time indicator is visible. Use the `ShowCurrentTimeIndicator` and `CurrentTimeIndicatorBrush` properties of `DaysView` or `TimelineView` to control its visibility and color.
+N> These settings take effect only when the current time indicator is visible. Use the `ShowCurrentTimeIndicator` and `CurrentTimeIndicatorBrush` properties of `DaysView` to control its visibility and color.
 
 #### Show time
 
