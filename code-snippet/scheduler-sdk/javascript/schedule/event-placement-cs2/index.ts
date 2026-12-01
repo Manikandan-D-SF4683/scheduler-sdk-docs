@@ -1,7 +1,7 @@
-import { Schedule, TimelineViews, TimelineMonth, Month } from '@syncfusion/ej2-schedule';
+import { Schedule, TimelineMonth, Month } from '@syncfusion/ej2-schedule';
 import { scheduleData } from './datasource.ts';
 
-Schedule.Inject(TimelineViews, TimelineMonth, Month);
+Schedule.Inject(TimelineMonth, Month);
 
 let scheduleObj: Schedule = new Schedule({
     width: '100%',
@@ -9,7 +9,6 @@ let scheduleObj: Schedule = new Schedule({
     selectedDate: new Date(new Date().getFullYear(), 0, 7),
     currentView: 'TimelineMonth',
     views: [
-        { option: 'TimelineWeek', eventPlacement: 'Slot' },
         { option: 'TimelineMonth', eventPlacement: 'Exact' },
         { option: 'Month' }
     ],

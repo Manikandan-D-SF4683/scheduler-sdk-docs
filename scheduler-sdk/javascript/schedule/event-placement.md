@@ -56,7 +56,7 @@ A value other than `Exact` or `Slot` is ignored with a console warning, and the 
 
 ## Configure through eventSettings
 
-Set [`placement`](https://ej2.syncfusion.com/documentation/api/schedule/eventSettings#placement) in [`eventSettings`](https://ej2.syncfusion.com/documentation/api/schedule/eventSettings) to use one mode in all supported views. The following example sets `Exact` for Timeline Week, Timeline Month, and Month.
+Set [`placement`](https://ej2.syncfusion.com/documentation/api/schedule/eventSettings#placement) in [`eventSettings`](https://ej2.syncfusion.com/documentation/api/schedule/eventSettings) to use one mode in all supported views. The following example sets `Exact` for Timeline Month and Month.
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}
@@ -74,7 +74,7 @@ Set [`placement`](https://ej2.syncfusion.com/documentation/api/schedule/eventSet
 
 ## Configure through views
 
-Set [`eventPlacement`](https://ej2.syncfusion.com/documentation/api/schedule/views#eventplacement) in a [`views`](https://ej2.syncfusion.com/documentation/api/schedule/views) object to change the mode for that view only. The view value overrides `eventSettings.placement`. The following example `Exact` in Timeline Month. The Month and Timeline Week view keeps its default.
+Set [`eventPlacement`](https://ej2.syncfusion.com/documentation/api/schedule/views#eventplacement) in a [`views`](https://ej2.syncfusion.com/documentation/api/schedule/views) object to change the mode for that view only. The view value overrides `eventSettings.placement`. The following example uses `Exact` in Timeline Month. The Month view keeps its default.
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}
