@@ -12,7 +12,7 @@ domainurl: https://help.syncfusion.com/scheduler-sdk
 
 The Scheduler provides summary rows, summary columns, and group summaries for displaying application-defined values such as appointment counts or durations. A summary row appears at the bottom of the content area, a summary column appears at its trailing edge, and a group summary turns parent resource rows into summary bands in Timeline views with hierarchical resource grouping.
 
-Inject the `Summary` module to render any summary. Supply values through the [`renderSummaryCell`](https://ej2.syncfusion.com/documentation/api/schedule#rendersummarycell) event or the `template` option of the corresponding `summaryRow`, `summaryColumn`, or `groupSummary` configuration. Use `summaryCellClick` to respond to clicks, `refreshSummary` to update values after data changes, and `getSummaryCellDetails` to retrieve details of a summary cell. All summaries are disabled by default and can be configured at the Scheduler level or overridden for an individual view through `views`.
+Inject the `Summary` module to render any summary. Supply values through the [`renderSummaryCell`](https://ej2.syncfusion.com/documentation/api/schedule#rendersummarycell) event or the `template` option of the corresponding `summaryRow`, `summaryColumn`, or `groupSummary` configuration. Use `summaryCellClick` to respond to clicks, `refreshSummary` to update values after data changes, and `getSummaryCellDetails` to retrieve details of a summary cell. All summaries are disabled by default and can be configured.
 
 ## Summary row and column
 
@@ -27,19 +27,6 @@ In vertical Day, Week, and Work Week views, a summary row cell aligns with each 
 | Timeline Work Week | `Slot`, `Hour`, `Date`, `Week` | `Date` |
 | Timeline Month | `Slot`, `Hour`, `Date`, `Week`, `Month` | `Date` |
 | Timeline Year with resources as rows | `Month`, `Year` | `Month` |
-
-An unsupported value falls back to the view default. In vertical Day, Week, and Work Week views, the summary column `cellUnit` accepts `Slot` or `MajorSlot`, and the column includes a cell aligned with the all-day row. In vertical Month view, each summary column cell aligns with a week row. In RTL layout, the summary column appears on the left.
-
-```ts
-const scheduleObj: Schedule = new Schedule({
-    summaryRow: { enable: true },
-    summaryColumn: { enable: true, cellUnit: 'Slot' },
-    views: [
-        { option: 'Week', summaryRow: { enable: true } },
-        { option: 'TimelineWeek', summaryRow: { enable: true, cellUnit: 'Date' } }
-    ]
-});
-```
 
 Use `template` to customize cells, `labelTemplate` for the row or column label, and `totalTemplate` for the grand total at the corner where the row and column meet. The `eventData` argument of `renderSummaryCell` contains the raw event records after recurrence expansion, timezone processing, and filtering; it is empty in `Initial` mode.
 
@@ -71,20 +58,6 @@ The following sample enables both summaries in the vertical Week and Timeline We
 A group summary converts the parent rows of selected resource levels in Timeline views into summary bands without adding extra rows. Each parent row displays summary cells for the complete group, including all descendant resources, while child rows continue to display appointments normally. Configure it with [`groupSummary`](https://ej2.syncfusion.com/documentation/api/schedule#groupsummary), which requires hierarchical resource grouping.
 
 Use `resources` to select the resource names whose parent rows become bands. A name must match an entry in `group.resources`; unknown names and the final leaf level are ignored. When `resources` is omitted or empty, every grouped level that has child levels becomes a group summary level. The `cellUnit` values match those of the summary row in Timeline views (Timeline Year allows `Month` and `Year`).
-
-```ts
-groupSummary: {
-    enable: true,
-    resources: ['Buildings'],
-    cellUnit: 'Date',
-    template: '<strong>Group summary</strong>'
-},
-renderSummaryCell: (args: RenderSummaryCellEventArgs) => {
-    if (args.renderType === 'GroupSummary') {
-        args.text = `${args.eventData.length} events`;
-    }
-}
-```
 
 The `summaryCellClick` event also reports group summary cells with `renderType` set to `GroupSummary`. The parent resource row hides the appointments that belong directly to that band, and group summary rows are excluded from summary row and grand-total calculations. When hierarchical grouping is absent, `groupSummary` is ignored.
 
