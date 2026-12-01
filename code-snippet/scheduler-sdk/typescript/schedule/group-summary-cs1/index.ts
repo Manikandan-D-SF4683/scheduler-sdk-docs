@@ -5,7 +5,7 @@ Schedule.Inject(TimelineViews, Summary);
 
 const scheduleObj: Schedule = new Schedule({
     width: '100%',
-    height: '550px',
+    height: '600px',
     selectedDate: new Date(),
     currentView: 'TimelineWeek',
     views: ['TimelineWeek'],
@@ -30,11 +30,20 @@ const scheduleObj: Schedule = new Schedule({
     ],
     group: { resources: ['Buildings', 'Rooms'] },
     eventSettings: { dataSource: groupSummaryData },
-    groupSummary: { enable: true, resources: ['Buildings'], cellUnit: 'Hour' },
+    groupSummary: {
+        enable: true,
+        resources: ['Buildings'],
+        cellUnit: 'Hour',
+        template: '<strong class="group-summary-template">${eventData.length} events</strong>'
+    },
+    summaryRow: { enable: true, cellUnit: 'Date' },
+    summaryColumn: { enable: true },
     renderSummaryCell: (args: RenderSummaryCellEventArgs) => {
-        if (args.renderType === 'GroupSummary') {
+        if (args.renderType === 'SummaryRow' ||
+            args.renderType === 'SummaryColumn' ||
+            args.renderType === 'SummaryTotal') {
             const count: number = args.eventData ? args.eventData.length : 0;
-            args.text = args.mode === 'Initial' ? 'Loading' : `${count} events`;
+            args.text = `${count} events`;
         }
     }
 });
