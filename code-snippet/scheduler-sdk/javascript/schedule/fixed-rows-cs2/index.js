@@ -1,4 +1,4 @@
-ej.schedule.Schedule.Inject(ej.schedule.FixedRows);
+ej.schedule.Schedule.Inject(ej.schedule.TimelineViews, ej.schedule.TimelineMonth, ej.schedule.FixedRows);
 
 var group = {
     resources: ['Buildings', 'Rooms'],
