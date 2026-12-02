@@ -30,6 +30,7 @@ A crucial step to creating a Scheduler with required views is to import and inje
 | `TimelineYear` | Timeline Year | Display year with horizontal timeline format |
 | `DragAndDrop` | All Views | Enable drag and drop functionality for appointments |
 | `Resize` | All Views | Enable resize functionality for appointments |
+| `Summary` | Timeline, Day, Week, Work Week, Month | Enable the summary row, summary column, and group summary |
 
 > **Tip:** Use `TimelineViews` module to support all three timeline view options (Day, Week, Work Week). Module injection is modular—inject only the modules your application requires.
 
