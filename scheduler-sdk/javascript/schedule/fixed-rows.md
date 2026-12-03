@@ -28,7 +28,7 @@ The `fixedRows` object in `group` supports these options:
 
 You can set `group` on the Scheduler or on a single entry in [`views`](https://ej2.syncfusion.com/documentation/api/schedule/views). A view setting overrides the Scheduler setting for that view.
 
-The following example lists team members as resources. Managers start pinned, and each resource header has a star to pin or unpin the row.
+The following example lists team members as resources. The first member starts pinned, and each resource header has a button to pin or unpin the row.
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}
