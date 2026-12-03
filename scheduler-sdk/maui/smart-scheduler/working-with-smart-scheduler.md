@@ -359,6 +359,163 @@ this.Content = smartScheduler;
 {% endhighlight %}
 {% endtabs %}
 
+### Voice input
+
+The voice input functionality can be enabled by using the [EnableVoiceInput](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.SmartScheduler.SchedulerAssistViewSettings.html#Syncfusion_Maui_SmartScheduler_SchedulerAssistViewSettings_EnableVoiceInput) property of the [AssistViewSettings](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.SmartScheduler.SchedulerAssistViewSettings.html). When enabled, users can interact with the assist view using voice commands instead of typing requests manually. By default, the `EnableVoiceInput` property is set to `false`.
+
+{% tabs %}
+{% highlight XAML tabtitle="MainPage.xaml" hl_lines="6" %}
+
+<ContentPage   
+    . . .
+    xmlns:smartScheduler="clr-namespace:Syncfusion.Maui.SmartScheduler;assembly=Syncfusion.Maui.SmartScheduler">
+    <smartScheduler:SfSmartScheduler  x:Name="smartScheduler">
+        <smartScheduler:SfSmartScheduler.AssistViewSettings>
+            <smartScheduler:SchedulerAssistViewSettings EnableVoiceInput="True"/>
+        </smartScheduler:SfSmartScheduler.AssistViewSettings>
+    </smartScheduler:SfSmartScheduler>
+</ContentPage>
+
+{% endhighlight %}
+{% highlight C# tabtitle="MainPage.xaml.cs" hl_lines="5" %}
+
+using Syncfusion.Maui.SmartScheduler;
+
+. . .
+this.smartScheduler = new SfSmartScheduler();
+this.smartScheduler.AssistViewSettings.EnableVoiceInput = true;
+this.Content = smartScheduler;
+
+{% endhighlight %}
+{% endtabs %}
+
+![Voice input support in .NET MAUI AI-Powered Scheduler.](images/working-with-smart-scheduler/maui-smart-scheduler-view-voice-support.png)
+
+## Custom appointment and resource mapping
+
+The [SfSmartScheduler](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.SmartScheduler.html) works with your own business objects. You do not have to convert them to `SchedulerAppointment` or `SchedulerResource`. Map your model properties to the scheduler fields, and the assist view creates, edits, and deletes appointments on your objects directly.
+
+### Custom appointment mapping
+
+Map the properties of your data model to the scheduler appointment fields using the [AppointmentMapping](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SchedulerAppointmentMapping.html) property. The `AppointmentsSource` must be a collection of your custom objects.
+
+{% tabs %}
+{% highlight C# tabtitle="Meeting.cs" %}
+
+public class Meeting
+{
+    public string EventName { get; set; } = string.Empty;
+    public DateTime From { get; set; }
+    public DateTime To { get; set; }
+    public bool IsAllDay { get; set; }
+    public string Notes { get; set; } = string.Empty;
+    public Brush Background { get; set; } = Brush.Red;
+    public ObservableCollection<object> Resources { get; set; } = new();
+}
+
+{% endhighlight %}
+{% highlight XAML tabtitle="MainPage.xaml" hl_lines="8 9 10 11 12 13 14 15 16 17" %}
+
+<ContentPage   
+    . . .
+    xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler"
+    xmlns:smartScheduler="clr-namespace:Syncfusion.Maui.SmartScheduler;assembly=Syncfusion.Maui.SmartScheduler">
+    <smartScheduler:SfSmartScheduler x:Name="smartScheduler"
+                                     EnableAssistButton="True"
+                                     AppointmentsSource="{Binding Meetings}">
+        <smartScheduler:SfSmartScheduler.AppointmentMapping>
+            <scheduler:SchedulerAppointmentMapping
+                Subject="EventName"
+                StartTime="From"
+                EndTime="To"
+                IsAllDay="IsAllDay"
+                Notes="Notes"
+                Background="Background"
+                ResourceIds="Resources" />
+        </smartScheduler:SfSmartScheduler.AppointmentMapping>
+    </smartScheduler:SfSmartScheduler>
+</ContentPage>
+
+{% endhighlight %}
+{% highlight C# tabtitle="MainPage.xaml.cs" hl_lines="5 6 7 8 9 10 11 12 13 14 15" %}
+
+using Syncfusion.Maui.Scheduler;
+using Syncfusion.Maui.SmartScheduler;
+
+. . .
+this.smartScheduler.AppointmentsSource = meetings;
+this.smartScheduler.AppointmentMapping = new SchedulerAppointmentMapping
+{
+    Subject = nameof(Meeting.EventName),
+    StartTime = nameof(Meeting.From),
+    EndTime = nameof(Meeting.To),
+    IsAllDay = nameof(Meeting.IsAllDay),
+    Notes = nameof(Meeting.Notes),
+    Background = nameof(Meeting.Background),
+    ResourceIds = nameof(Meeting.Resources),
+};
+
+{% endhighlight %}
+{% endtabs %}
+
+### Custom resource mapping
+
+Map your resource model to the scheduler resource fields using the [Mapping](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SchedulerResourceView.html) property of the `ResourceView`.
+
+{% tabs %}
+{% highlight C# tabtitle="Employee.cs" %}
+
+public class Employee
+{
+    public int Id { get; set; }
+    public string Name { get; set; } = string.Empty;
+    public Brush Background { get; set; } = Brush.Blue;
+    public Brush Foreground { get; set; } = Brush.White;
+}
+
+{% endhighlight %}
+{% highlight XAML tabtitle="MainPage.xaml" hl_lines="6 7 8 9 10 11 12 13 14 15" %}
+
+<ContentPage   
+    . . .
+    xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler"
+    xmlns:smartScheduler="clr-namespace:Syncfusion.Maui.SmartScheduler;assembly=Syncfusion.Maui.SmartScheduler">
+    <smartScheduler:SfSmartScheduler x:Name="smartScheduler">
+        <smartScheduler:SfSmartScheduler.ResourceView>
+            <scheduler:SchedulerResourceView Resources="{Binding Employees}">
+                <scheduler:SchedulerResourceView.Mapping>
+                    <scheduler:SchedulerResourceMapping Id="Id"
+                                                        Name="Name"
+                                                        Background="Background"
+                                                        Foreground="Foreground" />
+                </scheduler:SchedulerResourceView.Mapping>
+            </scheduler:SchedulerResourceView>
+        </smartScheduler:SfSmartScheduler.ResourceView>
+    </smartScheduler:SfSmartScheduler>
+</ContentPage>
+
+{% endhighlight %}
+{% highlight C# tabtitle="MainPage.xaml.cs" hl_lines="5 6 7 8 9 10 11 12 13 14 15" %}
+
+using Syncfusion.Maui.Scheduler;
+using Syncfusion.Maui.SmartScheduler;
+
+. . .
+this.smartScheduler.ResourceView = new SchedulerResourceView
+{
+    Resources = employees,
+    Mapping = new SchedulerResourceMapping
+    {
+        Id = nameof(Employee.Id),
+        Name = nameof(Employee.Name),
+        Background = nameof(Employee.Background),
+        Foreground = nameof(Employee.Foreground),
+    },
+};
+
+{% endhighlight %}
+{% endtabs %}
+
 ## Template Customization
 
 The [SfSmartScheduler](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.SmartScheduler.html) facilitates the customization of both header and banner templates according to specific requirements. This feature enhances flexibility and provides a higher degree of control over the display of assist view.
@@ -586,3 +743,9 @@ The following examples illustrate common view switching requests:
 
 N>
 View switching honors the [AllowedViews](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.SmartScheduler.SfSmartScheduler.html#Syncfusion_Maui_SmartScheduler_SfSmartScheduler_AllowedViews) property of [`SfSmartScheduler`](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.SmartScheduler.html). The assist panel restricts its view-switching to only the views listed in that property.
+
+## Smart rescheduling
+
+The Smart Scheduler allows users to reschedule multiple matching appointments using a single natural language request in the assist view. Include terms such as **all** or **every** in the request to reschedule every matching appointment.
+
+![Smart rescheduling in .NET MAUI AI-Powered Scheduler.](images/working-with-smart-scheduler/maui-smart-scheduler-view-smart-reschedule.gif)

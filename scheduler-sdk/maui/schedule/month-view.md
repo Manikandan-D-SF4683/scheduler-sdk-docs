@@ -283,6 +283,94 @@ public partial class MainPage : ContentPage
 
 ![Customize-appointment-height-in-Month-view-in-.NET MAUI SfScheduler ](images/month-view/customize-appointment-height-in-month-view.png)
 
+## Render appointments based on start and end times in month view
+
+Appointments in the month view can be positioned and sized based on their start and end times by setting the `RenderAppointmentsBasedOnTime` property of `MonthView` to `true`. By default, the value is `false`, and appointments are displayed across the full width of the corresponding day cells. This property works only when the [AppointmentDisplayMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SchedulerMonthView.html#Syncfusion_Maui_Scheduler_SchedulerMonthView_AppointmentDisplayMode) is set to `Text`. With the `None` or `Indicator` display mode, appointments are not positioned by their start and end times.
+
+{% tabs %}
+{% highlight XAML hl_lines="9 10" %}
+
+<ContentPage 
+ . . .
+ xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
+
+ <scheduler:SfScheduler x:Name="scheduler" 
+ View="Month">
+ <scheduler:SfScheduler.MonthView>
+ <scheduler:SchedulerMonthView
+ AppointmentDisplayMode="Text"
+ RenderAppointmentsBasedOnTime="True" />
+ </scheduler:SfScheduler.MonthView>
+ </scheduler:SfScheduler>
+</ContentPage>
+
+{% endhighlight %}
+{% highlight C# hl_lines="11 12" %}
+
+using Syncfusion.Maui.Scheduler;
+
+. . .
+public partial class MainPage : ContentPage
+{
+ public MainPage()
+ {
+ InitializeComponent();
+ SfScheduler scheduler = new SfScheduler();
+ scheduler.View = SchedulerView.Month;
+ scheduler.MonthView.AppointmentDisplayMode =
+ SchedulerMonthAppointmentDisplayMode.Text;
+ scheduler.MonthView.RenderAppointmentsBasedOnTime = true;
+ this.Content = scheduler;
+ }
+}
+
+{% endhighlight %}
+{% endtabs %}   
+
+![render-appointment-based-on-actual-start-and-end-time-in- .NET MAUI SfScheduler ](images/month-view/month-view-time-based-rendering.png)
+
+## Adaptive row height in Month view
+
+The [AutoRowHeight](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SchedulerMonthView.html#Syncfusion_Maui_Scheduler_SchedulerMonthView_AutoRowHeight) property of [SchedulerMonthView](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SchedulerMonthView.html) automatically adjusts the height of month rows based on the number of appointments. This provides more space for appointments in cells with higher appointment counts and helps reduce appointment truncation. Set `AutoRowHeight` to `true` to enable adaptive row heights.
+
+N> Adaptive row height is supported only when [NavigationDirection](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SchedulerMonthView.html#Syncfusion_Maui_Scheduler_SchedulerMonthView_NavigationDirection) is set to `Horizontal`.
+
+{% tabs %}
+{% highlight XAML tabtitle="XAML" hl_lines="8" %}
+
+<ContentPage
+    . . .
+    xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
+
+    <scheduler:SfScheduler x:Name="scheduler"
+                           View="Month">
+        <scheduler:SfScheduler.MonthView>
+            <scheduler:SchedulerMonthView AutoRowHeight="True"/>
+        </scheduler:SfScheduler.MonthView>
+    </scheduler:SfScheduler>
+</ContentPage>
+
+{% endhighlight %}
+{% highlight C# tabtitle="C#" hl_lines="11" %}
+
+using Syncfusion.Maui.Scheduler;
+
+. . .
+public partial class MainPage : ContentPage
+{
+    public MainPage()
+    {
+        InitializeComponent();
+        SfScheduler scheduler = new SfScheduler();
+        scheduler.View = SchedulerView.Month;
+        scheduler.MonthView.AutoRowHeight = true;
+        this.Content = scheduler;
+    }
+}
+
+{% endhighlight %}
+{% endtabs %}
+
 ## Hide leading and trailing dates
 
 The previous and next month dates from a Scheduler month view can be hidden by using the [ShowLeadingAndTrailingDates](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SchedulerMonthView.html#Syncfusion_Maui_Scheduler_SchedulerMonthView_ShowLeadingAndTrailingDates) property in the [MonthView](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SchedulerMonthView.html). The `ShowLeadingAndTrailingDates` property defaults to `true.`

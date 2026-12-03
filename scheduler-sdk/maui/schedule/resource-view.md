@@ -1654,6 +1654,53 @@ N>
 
 ![Resource auto row height with popup in .NET MAUI Scheduler.](images/resource-view/resource-view-auto-row-height-in-net-maui-scheduler-popup.png)
 
+## Sticky resource rows in timeline views
+
+Resource rows can be pinned at the top of timeline views by adding their resource IDs to the `StickyResourceIds` collection of `SchedulerResourceView`. The pinned rows remain visible while the other resource rows scroll vertically. The specified IDs must match the IDs of the items in the `Resources` collection.
+
+{% tabs %}
+{% highlight XAML hl_lines="7 8" %}
+
+<ContentPage
+ . . .
+ xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
+
+ <scheduler:SfScheduler x:Name="scheduler" View="TimelineWeek">
+ <scheduler:SfScheduler.ResourceView>
+ <scheduler:SchedulerResourceView
+ Resources="{Binding Resources}"
+ StickyResourceIds="{Binding StickyIds}" />
+ </scheduler:SfScheduler.ResourceView>
+ </scheduler:SfScheduler>
+</ContentPage>
+
+{% endhighlight %}
+{% highlight C# hl_lines="10 11 12 13 14" %}
+
+using System.Collections.ObjectModel;
+using Syncfusion.Maui.Scheduler;
+
+. . .
+public partial class MainPage : ContentPage
+{
+ public MainPage()
+ {
+ InitializeComponent();
+ this.scheduler.View = SchedulerView.TimelineWeek;
+ this.scheduler.ResourceView = new SchedulerResourceView
+ {
+ Resources = resources,
+ StickyResourceIds =
+ new ObservableCollection<object> { "1000", "1002" }
+ };
+ }
+}
+
+{% endhighlight %}
+{% endtabs %}
+
+![sticky resources rows in timeline view in .NET MAUI Scheduler.](images/resource-view/sticky-resource-view-timeline.gif)
+
 ## Resource header title
 
 The `HeaderTitle` property of [SchedulerResourceView](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SchedulerResourceView.html) displays a title above the resource headers. It helps to label the resource section, for example, `Employees` or `Rooms`. The default value is `null`, and the title is not displayed.
