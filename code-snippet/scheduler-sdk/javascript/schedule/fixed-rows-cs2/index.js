@@ -33,7 +33,7 @@ function resourceHeaderTemplate(data) {
 var scheduleObj = new ej.schedule.Schedule({
     width: '100%',
     height: '550px',
-    selectedDate: new Date(new Date().getFullYear(), 0, 7),
+    selectedDate: new Date(2018, 3, 1),
     currentView: 'TimelineDay',
     views: [
         { option: 'TimelineDay', group: group, resourceHeaderTemplate: resourceHeaderTemplate },
@@ -41,10 +41,10 @@ var scheduleObj = new ej.schedule.Schedule({
     ],
     resources: [
         {
-            field: 'BuildingId', title: 'Building', name: 'Buildings',
+            field: 'BuildingId', title: 'Building', name: 'Buildings', allowMultiple: false,
             dataSource: buildings, textField: 'Text', idField: 'Id', colorField: 'Color', fixedField: 'Fixed'
         }, {
-            field: 'RoomId', title: 'Room', name: 'Rooms',
+            field: 'RoomId', title: 'Room', name: 'Rooms', allowMultiple: false,
             dataSource: rooms, textField: 'Text', idField: 'Id', groupIDField: 'BuildingId', colorField: 'Color', fixedField: 'Fixed'
         }
     ],
