@@ -1,56 +1,75 @@
-import { Schedule, TimelineViews, TimelineMonth, FixedRows, ResourceDetails } from '@syncfusion/ej2-schedule';
-import { scheduleData, buildings, rooms } from './datasource.ts';
+import { Schedule, TimelineViews, Resize, DragAndDrop, FixedRows, ResourceDetails } from '@syncfusion/ej2-schedule';
+import { createElement } from '@syncfusion/ej2-base';
+import { members, weekStart, scheduleData } from './datasource.ts';
 
-Schedule.Inject(TimelineViews, TimelineMonth, FixedRows);
+Schedule.Inject(TimelineViews, Resize, DragAndDrop, FixedRows);
 
-let group: Record<string, any> = {
-    resources: ['Buildings', 'Rooms'],
-    fixedRows: {
-        enable: true,
-        showSeparator: true,
-        separatorTemplate: '<div class="separator-text">Pinned rooms</div>'
-    }
-};
+function resourceHeaderTemplate(data: ResourceDetails): HTMLElement[] {
+    let member: Record<string, any> = data.resourceData;
+    let isFixed: boolean = !!data.isFixed;
+    let wrapper: HTMLElement = createElement('div', { className: 'member-header' });
 
-function resourceHeaderTemplate(data: ResourceDetails): HTMLElement {
-    let wrap: HTMLElement = document.createElement('div');
-    let name: HTMLElement = document.createElement('span');
-    name.textContent = data.resourceData.Text;
-    wrap.appendChild(name);
-    let button: HTMLButtonElement = document.createElement('button');
-    button.className = 'pin-button';
-    button.type = 'button';
-    button.textContent = data.isFixed ? 'Unpin' : 'Pin';
-    button.disabled = data.isFixed ? !data.canUnpin : !data.canPin;
-    button.onclick = () => {
-        if (data.isFixed) {
+    let star: HTMLElement = createElement('span', {
+        className: 'member-fav' + (isFixed ? ' pinned' : ''),
+        innerHTML: isFixed ? '\u2605' : '\u2606',
+        attrs: { 'title': isFixed ? 'Click to unpin' : 'Click to pin', 'role': 'button', 'tabindex': '0' }
+    });
+    let togglePin = function (e: Event): void {
+        e.stopPropagation();
+        e.preventDefault();
+        if (isFixed && data.unpin) {
             data.unpin();
-        } else {
+        } else if (!isFixed && data.pin) {
             data.pin();
         }
     };
-    wrap.appendChild(button);
-    return wrap;
+    star.onclick = togglePin;
+    star.onkeydown = function (e: KeyboardEvent) {
+        if (e.keyCode === 13 || e.keyCode === 32) {
+            togglePin(e);
+        }
+    };
+    wrapper.appendChild(star);
+
+    wrapper.appendChild(createElement('div', {
+        className: 'member-avatar',
+        styles: 'background:' + member.color,
+        innerHTML: member.text.charAt(0)
+    }));
+
+    let info: HTMLElement = createElement('div', { className: 'member-info' });
+    info.appendChild(createElement('span', { className: 'member-name', innerHTML: member.text }));
+    info.appendChild(createElement('span', { className: 'member-designation', innerHTML: member.designation }));
+    wrapper.appendChild(info);
+
+    return [wrapper];
 }
 
 let scheduleObj: Schedule = new Schedule({
     width: '100%',
-    height: '550px',
-    selectedDate: new Date(new Date().getFullYear(), 0, 7),
-    currentView: 'TimelineDay',
-    views: [
-        { option: 'TimelineDay', group: group, resourceHeaderTemplate: resourceHeaderTemplate },
-        { option: 'TimelineMonth', group: group, resourceHeaderTemplate: resourceHeaderTemplate }
-    ],
-    resources: [
-        {
-            field: 'BuildingId', title: 'Building', name: 'Buildings',
-            dataSource: buildings, textField: 'Text', idField: 'Id', colorField: 'Color', fixedField: 'Fixed'
-        }, {
-            field: 'RoomId', title: 'Room', name: 'Rooms',
-            dataSource: rooms, textField: 'Text', idField: 'Id', groupIDField: 'BuildingId', colorField: 'Color', fixedField: 'Fixed'
-        }
-    ],
+    height: '650px',
+    selectedDate: new Date(weekStart),
+    currentView: 'TimelineWeek',
+    rowAutoHeight: true,
+    allowDragAndDrop: true,
+    allowResizing: true,
+    group: {
+        resources: ['Members'],
+        fixedRows: { enable: true, showSeparator: true }
+    },
+    views: ['TimelineDay', 'TimelineWeek'],
+    resourceHeaderTemplate: resourceHeaderTemplate,
+    resources: [{
+        field: 'MemberId',
+        title: 'Team Member',
+        name: 'Members',
+        allowMultiple: false,
+        dataSource: members,
+        textField: 'text',
+        idField: 'id',
+        colorField: 'color',
+        fixedField: 'fixed'
+    }],
     eventSettings: { dataSource: scheduleData }
 });
 scheduleObj.appendTo('#Schedule');
