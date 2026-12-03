@@ -92,6 +92,8 @@ Some scenarios require different configurations per view. Define view-specific S
 | [`showWeekNumber`](https://ej2.syncfusion.com/documentation/api/schedule/views#showweeknumber) | Boolean | When set to `true`, shows the week number on the respective weeks.| Applicable on Day, Week, Work Week, and Month views. |
 | [`allowVirtualScrolling`](https://ej2.syncfusion.com/documentation/api/schedule/views#allowvirtualscrolling) | Boolean | It is used to enable or disable the virtual scrolling functionality. | Applicable on Agenda and Timeline views. |
 | [`headerRows`](https://ej2.syncfusion.com/documentation/api/schedule/views#headerrows) | [HeaderRowsModel](../api/schedule/headerRowsModel) | Defines custom header rows on timeline views to display year, month, week, date, or hour labels on separate rows. | Applicable only on timeline views. |
+| [`cellWidth`](https://ej2.syncfusion.com/documentation/api/schedule/views#cellwidth) | Number | Sets the pixel width of each Timeline column. When it is not set, the Scheduler calculates the column width from the available space. | Applicable on timeline views, including Timeline Zoom presets. |
+| [`eventPlacement`](https://ej2.syncfusion.com/documentation/api/schedule/views#eventplacement) | String | Sets how events are placed in the day cells of this view. It overrides [`eventSettings.placement`](https://ej2.syncfusion.com/documentation/api/schedule/eventSettings#placement). | Applicable on timeline views and the Month view. |
 
 ### Day view
 

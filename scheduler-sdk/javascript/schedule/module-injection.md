@@ -31,6 +31,7 @@ Available modules include:
 - `ICalendarImport` — enables importing events from ICS
 - `Print` — enables print functionality
 - `Summary` — enables the summary row, summary column, and group summary
+- `FixedRows` — enables fixed resource rows in timeline views
 
 ## Module injection
 

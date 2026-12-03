@@ -38,6 +38,7 @@ The default options available within the [`resources`](https://ej2.syncfusion.co
 | `endHourField` | String | Binds the [`endHourField`](https://ej2.syncfusion.com/documentation/api/schedule/resources#endhourfield) name from the resource [`dataSource`](https://ej2.syncfusion.com/documentation/api/schedule/resources#datasource). It allows providing different work end hour for the resources. |
 | `workDaysField` | String | Binds the [`workDaysField`](https://ej2.syncfusion.com/documentation/api/schedule/resources#workdaysfield) name from the resources [`dataSource`](https://ej2.syncfusion.com/documentation/api/schedule/resources#datasource). It allows providing different working days collection for the resources. |
 | `cssClassField` | String | Binds the custom [`cssClassField`](https://ej2.syncfusion.com/documentation/api/schedule/resources#cssclassfield) name from the resources [`dataSource`](https://ej2.syncfusion.com/documentation/api/schedule/resources#datasource). It maps the CSS class written for specific resources and applies it to the events of those resources. |
+| `fixedField` | String | Binds the [`fixedField`](https://ej2.syncfusion.com/documentation/api/schedule/resources#fixedfield) name from the resources [`dataSource`](https://ej2.syncfusion.com/documentation/api/schedule/resources#datasource). A `true` value places that resource row in the fixed region of a timeline view. The default field name is `Fixed`. The Scheduler reads this field and does not write the fixed state back to the data. |
 
 ## Resource data binding
 
