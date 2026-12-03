@@ -168,3 +168,145 @@ The [AppointmentToolTipTemplate](https://help.syncfusion.com/cr/maui/Syncfusion.
 {% endtabs %}
 
 ![Appointment-Tooltip-Template-in-.NET-MAUI-SfScheduler](images/appointment-tooltip/appointment-tooltip-template.png)
+
+## Header Tooltip
+
+The tooltip for the built-in Scheduler header elements can be enabled by setting the `IsHeaderToolTipEnabled` property of `SchedulerHeaderView` to `true`. By default, the value is `false`.
+
+{% tabs %}
+{% highlight XAML hl_lines="8" %}
+
+<ContentPage 
+ . . .
+ xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
+
+ <scheduler:SfScheduler x:Name="scheduler" 
+ View="Week">
+ <scheduler:SfScheduler.HeaderView>
+ <scheduler:SchedulerHeaderView 
+ IsHeaderToolTipEnabled="True" />
+ </scheduler:SfScheduler.HeaderView>
+ </scheduler:SfScheduler>
+</ContentPage>
+
+{% endhighlight %}
+{% highlight C# hl_lines="9" %}
+
+using Syncfusion.Maui.Scheduler;
+
+. . .
+public partial class MainPage : ContentPage
+{
+ public MainPage()
+ {
+ InitializeComponent();
+ this.scheduler.HeaderView.IsHeaderToolTipEnabled = true;
+ }
+}
+
+{% endhighlight %}
+{% endtabs %}
+
+### Header Tooltip settings
+
+The appearance of header tooltips can be customized by using the `HeaderToolTipSettings` property of `SchedulerHeaderView`. You can customize the tooltip background, text style, and padding by using the `Background`, `TextStyle`, and `Padding` properties. These settings are applied when the `IsHeaderToolTipEnabled` property is set to `true`.
+
+{% tabs %}
+{% highlight xaml tabtitle="XAML" hl_lines="8 9 10 11 12 13 14" %}
+<ContentPage   
+    . . .
+    xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
+    <scheduler:SfScheduler x:Name="scheduler" 
+                           View="Week">
+        <scheduler:SfScheduler.HeaderView>
+            <scheduler:SchedulerHeaderView IsHeaderToolTipEnabled="True">
+                <scheduler:SchedulerHeaderView.HeaderToolTipSettings>
+                    <scheduler:HeaderToolTipSettings Background="PaleGreen" Padding="5">
+                        <scheduler:HeaderToolTipSettings.TextStyle>
+                            <scheduler:SchedulerTextStyle TextColor="Purple" FontSize="15" FontAttributes="Bold"/>
+                        </scheduler:HeaderToolTipSettings.TextStyle>
+                    </scheduler:HeaderToolTipSettings>
+                </scheduler:SchedulerHeaderView.HeaderToolTipSettings>
+            </scheduler:SchedulerHeaderView>
+        </scheduler:SfScheduler.HeaderView>
+    </scheduler:SfScheduler>
+</ContentPage>
+{% endhighlight %}
+{% highlight c# tabtitle="C#" hl_lines="9 10 11 12 13 14 15 16 17 18 19" %}
+using Syncfusion.Maui.Scheduler;
+
+. . .
+public partial class MainPage : ContentPage
+{
+    public MainPage()
+    {
+        InitializeComponent();
+        this.scheduler.HeaderView.IsHeaderToolTipEnabled = true;
+        this.scheduler.HeaderView.HeaderToolTipSettings = new HeaderToolTipSettings()
+        {
+            Background = Colors.PaleGreen,
+            Padding = new Thickness(5),
+            TextStyle = new SchedulerTextStyle
+            {
+                TextColor = Colors.Purple,
+                FontSize = 15,
+                FontAttributes = FontAttributes.Bold
+            }
+        };
+    }
+}
+{% endhighlight %}
+{% endtabs %}
+
+### Header Tooltip Template
+
+The [HeaderToolTipTemplate](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SchedulerHeaderView.html#Syncfusion_Maui_Scheduler_SchedulerHeaderView_HeaderToolTipTemplate) property lets you replace the default tooltip content with a custom layout. It applies only when `IsHeaderToolTipEnabled` is `true`.
+
+{% tabs %}
+{% highlight xaml tabtitle="XAML" hl_lines="8 9 10 11 12 13 14" %}
+<ContentPage   
+    . . .
+    xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
+    <scheduler:SfScheduler x:Name="scheduler" 
+                           View="Week">
+        <scheduler:SfScheduler.HeaderView>
+            <scheduler:SchedulerHeaderView IsHeaderToolTipEnabled="True">
+                <scheduler:SchedulerHeaderView.HeaderToolTipTemplate>
+                    <DataTemplate x:DataType="x:String">
+                        <Label Text="{Binding .}"
+                               FontAttributes="Bold"
+                               FontSize="12"
+                               TextColor="White" />
+                    </DataTemplate>
+                </scheduler:SchedulerHeaderView.HeaderToolTipTemplate>
+            </scheduler:SchedulerHeaderView>
+        </scheduler:SfScheduler.HeaderView>
+    </scheduler:SfScheduler>
+</ContentPage>
+{% endhighlight %}
+{% highlight c# tabtitle="C#" hl_lines="9 10 11 12 13 14 15 16 17 18 19 20" %}
+using Syncfusion.Maui.Scheduler;
+
+. . .
+public partial class MainPage : ContentPage
+{
+    public MainPage()
+    {
+        InitializeComponent();
+        this.scheduler.HeaderView.IsHeaderToolTipEnabled = true;
+        this.scheduler.HeaderView.HeaderToolTipTemplate = new DataTemplate(() =>
+        {
+            var label = new Label
+            {
+                FontAttributes = FontAttributes.Bold,
+                FontSize = 12,
+                TextColor = Colors.White
+            };
+            label.SetBinding(Label.TextProperty, ".");
+            return label;
+        });
+    }
+}{% endhighlight %}
+{% endtabs %}
+
+![Header-Tooltip-in-.NET-MAUI-SfScheduler](images/appointment-tooltip/appointment-tooltip-header.png)
