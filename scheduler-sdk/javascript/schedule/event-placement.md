@@ -10,24 +10,22 @@ domainurl: https://help.syncfusion.com/scheduler-sdk
 
 # Event Placement in JavaScript Scheduler
 
-Event placement controls how an appointment is positioned and sized inside the cells of a Timeline or Month view. The Scheduler can draw an appointment at its exact start and end time, or stretch it to cover every slot it touches.
-
-Use `Exact` when users need to read the real duration of an appointment from its position, for example a 09:15 to 10:45 meeting. Use `Slot` when a uniform grid is easier to scan, for example a booking board where every appointment occupies whole cells.
+Event placement determines how appointments are rendered in Scheduler Timeline and Month views. Appointments can be displayed according to their actual start and end time or expanded to occupy the entire slots they intersect.
 
 ## Placement modes
 
 | Mode | Behavior |
 |------|----------|
-| `Exact` | Positions and sizes the appointment by its start and end time inside the cell. An appointment that starts at 09:15 begins a quarter of the way into the 09:00 slot. |
-| `Slot` | Makes the appointment fill every slot it touches. An appointment from 09:15 to 10:45 fills the 09:00 and 10:00 slots completely. |
+| `Exact` | Renders appointments according to their actual start and end time within a slot. |
+| `Slot` | Expands appointments to fully occupy every slot they intersect. |
 
-With `Exact`, dragging and resizing also follow the time position inside the cell.
+Use Exact when visualizing precise appointment duration is important. Use Slot when a uniform grid-based layout is preferred.
 
 ## Configure event placement
 
-Set the mode for every supported view with [`placement`](https://ej2.syncfusion.com/documentation/api/schedule/eventSettings#placement), in `eventSettings`, or for a single view with [`eventPlacement`](https://ej2.syncfusion.com/documentation/api/schedule/views#eventplacement). The Scheduler uses the first valid value in this order: `eventPlacement` of the active view, `placement`, then the default of the view. A value other than `Exact` or `Slot` is ignored with a console warning.
+Use the [`placement`](https://ej2.syncfusion.com/documentation/api/schedule/eventSettings#placement) property in `eventSettings` to configure the default event placement behavior. To override the behavior for a specific view, use the [`eventPlacement`](https://ej2.syncfusion.com/documentation/api/schedule/views#eventplacement) property within that view configuration.
 
-The following example sets `Exact` for Timeline Month and Month.
+The following example configures `Exact` placement for Timeline Month and Month views.
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}
