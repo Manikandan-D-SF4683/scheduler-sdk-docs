@@ -35,7 +35,7 @@ When no value is set, the Scheduler picks a mode for each view:
 
 ## Configure event placement
 
-Set the mode for every supported view with [`eventSettings.placement`](https://ej2.syncfusion.com/documentation/api/schedule/eventSettings#placement), or for a single view with [`views[].eventPlacement`](https://ej2.syncfusion.com/documentation/api/schedule/views#eventplacement). The Scheduler uses the first valid value in this order: `views[].eventPlacement` of the active view, `eventSettings.placement`, then the default of the view. A value other than `Exact` or `Slot` is ignored with a console warning.
+Set the mode for every supported view with [`placement`](https://ej2.syncfusion.com/documentation/api/schedule/eventSettings#placement), in `eventSettings`, or for a single view with [`eventPlacement`](https://ej2.syncfusion.com/documentation/api/schedule/views#eventplacement). The Scheduler uses the first valid value in this order: `eventPlacement` of the active view, `placement`, then the default of the view. A value other than `Exact` or `Slot` is ignored with a console warning.
 
 Event placement applies to the Timeline Day, Week, Work Week, Month, and Year views, and to the Month view. Other views ignore it. In Timeline Day, Week, and Work Week, `Exact` depends on the time scale. In Timeline Month and Month, `Exact` places the appointment by its time of day inside the day cell. Enable [`enableTooltip`](https://ej2.syncfusion.com/documentation/api/schedule/eventSettings#enabletooltip) in `eventSettings` to read the exact start and end times of short appointments.
 

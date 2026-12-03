@@ -30,7 +30,7 @@ Each preset supports these fields:
 | `timeScale` | Object | Time slot settings (`enable`, `interval`, `slotCount`) for the day-based presets. |
 | `orientation` | String | Orientation of the `TimelineYear` preset. Only `Vertical` is accepted. |
 
-The Scheduler skips a preset and logs a console warning when it has no `key`, repeats a `key`, or uses an `option` that is not a Timeline view. `TimelineYear` presets without `orientation: 'Vertical'` are also skipped.
+Set [`zoomLevel`](https://ej2.syncfusion.com/documentation/api/schedule#zoomlevel) to the `key` of a preset to make it active. If it is not set or does not match, the first valid preset is used. Presets are ordered from the broadest to the finest: Ctrl + mouse wheel up or a two-finger pinch out zooms in, and Ctrl + mouse wheel down or a pinch in zooms out.
 
 The following example defines Month, Week, and Day presets and starts on the Month preset.
 
@@ -49,62 +49,6 @@ The following example defines Month, Week, and Day presets and starts on the Mon
 {% previewsample "https://helpstaging.syncfusion.com/code-snippet/scheduler-sdk/javascript/schedule/timeline-zoom-cs1" %}
 
 > Inject the Timeline modules that the presets use. `TimelineViews` covers Timeline Day, Week, and Work Week. Add `TimelineMonth` and `TimelineYear` when a preset uses them. The zoom feature itself needs no separate module.
-
-## Zoom order
-
-The order of `zoomLevels` is the zoom order. Put the broadest preset first and the finest preset last. For example, order the presets Month, Week, Day.
-
-- Zooming in moves toward the end of the list (finer detail).
-- Zooming out moves toward the start of the list (broader range).
-- Zooming past the first or last preset does nothing and raises no event.
-
-## Select the active preset
-
-Set [`zoomLevel`](https://ej2.syncfusion.com/documentation/api/schedule#zoomlevel) to the `key` of a preset to make it active.
-
-- If `zoomLevel` is not set, the Scheduler selects the first valid preset.
-- If `zoomLevel` does not match any preset, the Scheduler logs a console warning and selects the first valid preset.
-- To change the preset at run time, assign a new key and call `dataBind()`.
-
-The active preset replaces the current view. The header view switcher stays as configured and does not list the presets.
-
-## Zoom with the mouse and touch
-
-| Input | Action |
-|-------|--------|
-| Ctrl + mouse wheel up | Zoom in to the next finer preset. |
-| Ctrl + mouse wheel down | Zoom out to the next broader preset. |
-| Two-finger pinch out | Zoom in to the next finer preset. |
-| Two-finger pinch in | Zoom out to the next broader preset. |
-
-The date under the mouse pointer or the pinch midpoint stays in view after the change, and the vertical scroll position is kept. The Scheduler ignores zoom input while a drag, resize, or other interaction is in progress.
-
-## Zoom change event
-
-Each preset change raises the [`actionBegin`](https://ej2.syncfusion.com/documentation/api/schedule#actionbegin) and [`actionComplete`](https://ej2.syncfusion.com/documentation/api/schedule#actioncomplete) events with `requestType` set to `zoomChange`. The same events are raised for zoom changes made with `zoomLevel`.
-
-| Event | Arguments |
-|-------|-----------|
-| `actionBegin` | `requestType`, `previousLevel` (key before the change), `currentLevel` (key after the change), and `cancel`. |
-| `actionComplete` | `requestType` and `currentLevel`. |
-
-Set `cancel` to `true` in `actionBegin` to keep the current preset.
-
-## Column width
-
-Timeline Zooming works with [`cellWidth`](https://ej2.syncfusion.com/documentation/api/schedule/views#cellwidth). A preset's `cellWidth` sets the pixel width of each Timeline column in that preset. A larger value gives wider columns and more room for appointments. A smaller value fits more time on screen.
-
-When a preset has no `cellWidth`, the Scheduler calculates the width from the available space. Outside Timeline Zooming, you can set `cellWidth` directly in a [`views`](https://ej2.syncfusion.com/documentation/api/schedule/views) object.
-
-## Event placement in zoom presets
-
-Each preset follows the [event placement](./event-placement) rules of its Timeline view. With the default settings, Timeline Day, Week, and Work Week presets that show a time scale use `Exact` placement, so appointments grow or shrink with the column width. Timeline Month and Timeline Year presets use `Slot` placement. Set [`eventSettings.placement`](https://ej2.syncfusion.com/documentation/api/schedule/eventSettings#placement) to apply one mode to every preset.
-
-## Limitations
-
-- Only Timeline views are valid preset options.
-- `TimelineYear` presets must set `orientation` to `Vertical`.
-- Presets do not appear as buttons in the header. Provide your own control if users need one.
 
 ## See Also
 

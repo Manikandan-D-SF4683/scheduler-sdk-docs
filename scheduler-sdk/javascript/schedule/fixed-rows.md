@@ -14,7 +14,7 @@ Fixed rows keep chosen resource rows pinned at the top of a Timeline view while 
 
 Use fixed rows when some resources must always be in sight, for example a main meeting room, an on-call team, or your own calendar next to a long list of colleagues.
 
-To use fixed rows, inject the `FixedRows` module, group the Scheduler by resources, and set `fixedRows.enable` to `true` in the [`group`](https://ej2.syncfusion.com/documentation/api/schedule/group) property. Fixed rows work in the Timeline Day, Week, Work Week, Month, and Year views with `Vertical` orientation. Resources whose [`fixedField`](https://ej2.syncfusion.com/documentation/api/schedule/resources#fixedfield) value is `true` (default field `Fixed`) start pinned, and pinning a parent also pins its subtree. At least one row always stays in the scrolling region.
+To use fixed rows, inject the `FixedRows` module, group the Scheduler by resources, and set `enable` to `true` in `fixedRows` of the [`group`](https://ej2.syncfusion.com/documentation/api/schedule/group) property. Fixed rows work in the Timeline Day, Week, Work Week, Month, and Year views with `Vertical` orientation. Resources whose [`fixedField`](https://ej2.syncfusion.com/documentation/api/schedule/resources#fixedfield) value is `true` (default field `Fixed`) start pinned, and pinning a parent also pins its subtree. At least one row always stays in the scrolling region.
 
 The `fixedRows` object in `group` supports these options:
 
@@ -27,8 +27,6 @@ The `fixedRows` object in `group` supports these options:
 | `separatorTimeTemplate` | `null` | Template for the part of the separator under the time slots. This part scrolls with the time axis. |
 
 You can set `group` on the Scheduler or on a single entry in [`views`](https://ej2.syncfusion.com/documentation/api/schedule/views). A view setting overrides the Scheduler setting for that view.
-
-Users pin and unpin rows from controls placed in a [`resourceHeaderTemplate`](https://ej2.syncfusion.com/documentation/api/schedule/views#resourceheadertemplate). The template data provides `isFixed`, `canPin`, `canUnpin`, `pin()`, and `unpin()`. The separator templates receive `count` and `fixedResources`.
 
 The following example adds a pin and unpin button to each resource header and a text strip as the separator.
 
