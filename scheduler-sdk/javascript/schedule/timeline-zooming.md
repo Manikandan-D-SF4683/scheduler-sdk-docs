@@ -48,8 +48,6 @@ The following example defines Month, Week, and Day presets and starts on the Mon
 
 {% previewsample "https://helpstaging.syncfusion.com/code-snippet/scheduler-sdk/javascript/schedule/timeline-zoom-cs1" %}
 
-> Inject the Timeline modules that the presets use. `TimelineViews` covers Timeline Day, Week, and Work Week. Add `TimelineMonth` and `TimelineYear` when a preset uses them. The zoom feature itself needs no separate module.
-
 ## See Also
 
 * [Views](./views)
