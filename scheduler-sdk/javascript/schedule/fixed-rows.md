@@ -10,13 +10,15 @@ domainurl: https://help.syncfusion.com/scheduler-sdk
 
 # Fixed Rows in JavaScript Scheduler
 
-Fixed rows keep chosen resource rows pinned at the top of a Timeline view while the remaining rows scroll vertically. Pinned rows stay visible, so users can compare them with any other resource.
+Fixed rows keep resource rows pinned at the top of Timeline views while the remaining rows continue to scroll vertically. This helps users keep important resources visible and compare them with other resources during navigation.
 
-Use fixed rows when some resources must always be in sight, for example a main meeting room, an on-call team, or your own calendar next to a long list of colleagues.
+Use fixed rows when certain resources need to remain in view, such as meeting rooms, support teams, critical equipment, or personal schedules.
 
-To use fixed rows, inject the `FixedRows` module, group the Scheduler by resources, and set `enable` to `true` in `fixedRows` of the [`group`](https://ej2.syncfusion.com/documentation/api/schedule/group) property. Fixed rows work in the Timeline Day, Week, Work Week, Month, and Year views with `Vertical` orientation. Resources whose [`fixedField`](https://ej2.syncfusion.com/documentation/api/schedule/resources#fixedfield) value is `true` start pinned. At least one row always stays in the scrolling region.
+To enable fixed rows, inject the `FixedRows` module, configure resource grouping, and set `enable` to `true` in the `fixedRows` property of the [`group`](https://ej2.syncfusion.com/documentation/api/schedule/group) configuration. Fixed rows are available in Timeline Day, Timeline Week, Timeline Work Week, Timeline Month, and Timeline Year views with Vertical orientation.
 
-The `fixedRows` object in `group` supports these options:
+Resources whose [`fixedField`](https://ej2.syncfusion.com/documentation/api/schedule/resources#fixedfield) value is set to `true` are initially displayed in the fixed region. Users can also pin or unpin rows dynamically during interaction. At least one resource row always remains in the scrollable region.
+
+The `fixedRows` object supports the following options:
 
 | Option | Default | Description |
 |--------|---------|-------------|
@@ -26,9 +28,9 @@ The `fixedRows` object in `group` supports these options:
 | `separatorPanelTemplate` | `null` | Template for the part of the separator under the resource column. This part does not scroll horizontally. |
 | `separatorTimeTemplate` | `null` | Template for the part of the separator under the time slots. This part scrolls with the time axis. |
 
-You can set `group` on the Scheduler or on a single entry in [`views`](https://ej2.syncfusion.com/documentation/api/schedule/views). A view setting overrides the Scheduler setting for that view.
+A group configuration can be defined at the Scheduler level or for an individual view. When configured for a view, the view-level setting takes precedence.
 
-The following example lists team members as resources. Managers start pinned, and each resource header has a star to pin or unpin the row.
+The following example enables fixed rows for grouped resources. Manager resources are initially pinned, and users can pin or unpin rows through the resource header.
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}
