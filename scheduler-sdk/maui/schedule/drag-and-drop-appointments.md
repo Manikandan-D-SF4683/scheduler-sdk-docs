@@ -290,7 +290,7 @@ public partial class MainPage : ContentPage
 {% endhighlight %}
 {% endtabs %}
 
-#### Handle dragging appointment navigation delay
+### Handle dragging appointment navigation delay
 Using the [AutoNavigationDelay](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.DragDropSettings.html#Syncfusion_Maui_Scheduler_DragDropSettings_AutoNavigationDelay) property you can handle the navigation time when navigating through views while holding the dragged appointment.
 
 {% tabs %}
@@ -312,7 +312,7 @@ public partial class MainPage : ContentPage
 {% endhighlight %}
 {% endtabs %}
 
-#### Handle view scroll when dragging appointment
+### Handle view scroll when dragging appointment
 Using the [AllowScroll](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.DragDropSettings.html#Syncfusion_Maui_Scheduler_DragDropSettings_AllowScroll) property you can handle scrolling the time slot while dragging the appointment or not, while dragging the appointment to the endpoint of the current view in Schedule. The default value of the `AllowScroll` property is `true`.
 
 {% tabs %}
@@ -351,6 +351,10 @@ public partial class MainPage : ContentPage
 {% endtabs %}
 
 N> This is not applicable for MonthView.
+
+### Drag time indicator
+
+The Scheduler displays a drag time indicator during appointment drag-and-drop operations to indicate the current date and time position of the dragged appointment. You can customize the visibility, appearance, and text format of the drag time indicator using the properties available in DragDropSettings.
 
 #### Show or hide drag time indicator
 You can handle whether the drag and drop indicator should be displayed within the scheduler during appointment dragging by using the [ShowTimeIndicator](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.DragDropSettings.html#Syncfusion_Maui_Scheduler_DragDropSettings_ShowTimeIndicator) property which shows the dragged appointment's current position time. The default value of the `ShowTimeIndicator` property is `true`.

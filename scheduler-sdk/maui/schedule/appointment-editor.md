@@ -358,192 +358,451 @@ public partial class MainPage : ContentPage
 {% endhighlight %}
 {% endtabs %}
 
-## Events
+## Appointment Editor Validation
 
-### Appointment Editor Opening
+The Scheduler provides built-in validation support for the default appointment editor through the `EditorValidation` property of `SfScheduler`. You can use the `SchedulerAppointmentEditorValidation` class to validate appointment details before they are saved.
 
-The [AppointmentEditorOpening](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SfScheduler.html#Syncfusion_Maui_Scheduler_SfScheduler_AppointmentEditorOpening) event is raised before the appointment editor dialog appears. It occurs when an appointment is double‑tapped for modification or when a time slot is double‑tapped to create a new appointment. Set the event args' `Cancel` property to `true` to prevent the editor from opening.
+Validation can be applied to the Subject, Location, and Description fields using the `SchedulerFieldValidationRule` class. The appointment editor also validates the selected start and end date/time values and prevents users from saving appointments with invalid date or time ranges.
+
+When validation fails, the editor displays an error message and highlights the corresponding field until the validation errors are resolved.
+
+### Enable appointment editor validation
+
+Use the `SchedulerAppointmentEditorValidation` class to define validation rules and assign it to the `EditorValidation` property.
 
 {% tabs %}
-{% highlight xaml tabtitle="XAML" hl_lines="7" %}
+{% highlight xaml tabtitle="XAML" hl_lines="6" %}
 <ContentPage   
     . . .
     xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
     <scheduler:SfScheduler x:Name="scheduler"
                            View="Day"
-                           AppointmentEditorMode="Add,Edit"
-                           AppointmentEditorOpening="Scheduler_AppointmentEditorOpening">
+                           AppointmentEditorMode="Add,Edit">
+    </scheduler:SfScheduler>
+</ContentPage>
+{% endhighlight %}
+{% highlight c# tabtitle="C#" hl_lines="10 11 12 14 17 19 22 24" %}
+using Syncfusion.Maui.Scheduler;
+
+. . .
+public partial class MainPage : ContentPage
+{
+    public MainPage()
+    {
+        InitializeComponent();
+
+        scheduler.EditorValidation = new SchedulerAppointmentEditorValidation()
+        {
+            Subject = new SchedulerFieldValidationRule()
+            {
+                IsRequired = true,
+            },
+        };
+    }
+}
+{% endhighlight %}
+{% endtabs %}
+
+### Field validation rules
+
+The `SchedulerFieldValidationRule` class provides the following validation options for the Subject, Location, and Description fields.
+
+<table border="1">
+    <tr>
+        <th>Property<br/>
+            <br/></th>        
+        <th>Description<br/>
+            <br/></th>
+    </tr>
+   <tr>
+      <td>IsRequired</td>
+      <td>Specifies whether a value is required.</td>
+    </tr>
+    <tr>
+      <td>MinLength</td>
+      <td>Specifies the minimum number of characters allowed.</td>
+    </tr>
+    <tr>
+      <td>MaxLength</td>
+      <td>Specifies the maximum number of characters allowed.</td>
+    </tr>
+    <tr>
+      <td>RegexPattern</td>
+      <td>Specifies a regular expression pattern used to validate the input value.</td>
+    </tr>
+    <tr>
+      <td>RequiredErrorMessage</td>
+      <td>Specifies the error message displayed when a required field is empty.</td>
+    </tr>
+    <tr>
+      <td>MinLengthErrorMessage</td>
+      <td>Specifies the error message displayed when the input is shorter than the minimum length.</td>
+    </tr>
+    <tr>
+      <td>MaxLengthErrorMessage</td>
+      <td>Specifies the error message displayed when the input exceeds the maximum length.</td>
+    </tr>
+    <tr>
+      <td>RegexErrorMessage</td>
+      <td>Specifies the error message displayed when the input does not match the specified regular expression pattern.</td>
+    </tr>
+</table>
+
+#### Required field validation
+
+To require users to enter a value before saving an appointment, set the `IsRequired` property to `true`.
+
+{% tabs %}
+{% highlight xaml tabtitle="XAML" %}
+<ContentPage   
+    . . .
+    xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
+    <scheduler:SfScheduler x:Name="scheduler"
+                           View="Day"
+                           AppointmentEditorMode="Add,Edit">
     </scheduler:SfScheduler>
 </ContentPage>
 {% endhighlight %}
 {% highlight c# tabtitle="C#" hl_lines="13" %}
 using Syncfusion.Maui.Scheduler;
-
 . . .
 public partial class MainPage : ContentPage
 {
     public MainPage()
     {
         InitializeComponent();
-    }
 
-    private void Scheduler_AppointmentEditorOpening(object? sender, AppointmentEditorOpeningEventArgs e)
-    {
-        e.Cancel = true;
+        scheduler.EditorValidation = new SchedulerAppointmentEditorValidation()
+        {
+            Subject = new SchedulerFieldValidationRule()
+            {
+                IsRequired = true,
+            },
+
+            Location = new SchedulerFieldValidationRule()
+            {
+                IsRequired = true
+            }
+
+            Description = new SchedulerFieldValidationRule()
+            {
+                IsRequired = true
+            }
+        };
     }
 }
 {% endhighlight %}
 {% endtabs %}
 
-The [AppointmentEditorOpeningEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.AppointmentEditorOpeningEventArgs.html) provides information about the editor opening operation.
+When the field is left empty, the editor displays an error message and prevents the appointment from being saved.
 
-- [Appointment](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.AppointmentEditorOpeningEventArgs.html#Syncfusion_Maui_Scheduler_AppointmentEditorOpeningEventArgs_Appointment) : Retrieves the appointment that is being edited. The value will be null when the editor is opened to create a new appointment.
-- [DateTime](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.AppointmentEditorOpeningEventArgs.html#Syncfusion_Maui_Scheduler_AppointmentEditorOpeningEventArgs_DateTime) : Indicates the date and time of the selected time slot.
-- [Resource](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.AppointmentEditorOpeningEventArgs.html#Syncfusion_Maui_Scheduler_AppointmentEditorOpeningEventArgs_Resource) : Returns the resource associated with the appointment. This is the single resource under the tapped time slot. When the editor is opened without a resource context, the value is null.
-- [RecurringAppointmentEditMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.AppointmentEditorOpeningEventArgs.html#Syncfusion_Maui_Scheduler_AppointmentEditorOpeningEventArgs_RecurringAppointmentEditMode) : Specifies the edit mode applied when modifying a recurring appointment.
-- [Cancel](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.AppointmentEditorOpeningEventArgs.html#Syncfusion_Maui_Scheduler_AppointmentEditorOpeningEventArgs_Cancel) : Set to `true` to prevent the appointment editor from opening.
+![Appointment-editor-validation-in-.NET-MAUI-SfScheduler](images/appointment-editor/appointment-editor-validation.png)
+
+#### Length validation
+
+Use the `MinLength` and `MaxLength` properties to restrict the number of characters that can be entered.
 
 {% tabs %}
-{% highlight xaml tabtitle="XAML" hl_lines="7" %}
+{% highlight xaml tabtitle="XAML" %}
 <ContentPage   
     . . .
     xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
     <scheduler:SfScheduler x:Name="scheduler"
                            View="Day"
-                           AppointmentEditorMode="Add,Edit"
-                           AppointmentEditorOpening="Scheduler_AppointmentEditorOpening">
+                           AppointmentEditorMode="Add,Edit">
     </scheduler:SfScheduler>
 </ContentPage>
 {% endhighlight %}
-{% highlight c# tabtitle="C#" %}
+{% highlight c# tabtitle="C#" hl_lines="14 15" %}
 using Syncfusion.Maui.Scheduler;
-
 . . .
 public partial class MainPage : ContentPage
 {
     public MainPage()
     {
         InitializeComponent();
-    }
 
-    private void Scheduler_AppointmentEditorOpening(object? sender, AppointmentEditorOpeningEventArgs e)
-    {
-        var appointment = e.Appointment;
-        var dateTime = e.DateTime;
-        var resource = e.Resource;
-        var recurringAppointmentEditMode = e.RecurringAppointmentEditMode;
-        // To prevent the editor from opening, uncomment the line below.
-        // e.Cancel = true;
+        scheduler.EditorValidation = new SchedulerAppointmentEditorValidation()
+        {
+            Subject = new SchedulerFieldValidationRule()
+            {
+                IsRequired = true,
+                MinLength = 5,
+                MaxLength = 20
+            },
+        };
     }
 }
 {% endhighlight %}
 {% endtabs %}
 
-### Appointment Editor Closing
+![Appointment-editor-length-validation-in-.NET-MAUI-SfScheduler](images/appointment-editor/appointment-editor-length-validation.png)
 
-The [AppointmentEditorClosing](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SfScheduler.html#Syncfusion_Maui_Scheduler_SfScheduler_AppointmentEditorClosing) event is triggered when the appointment editor is about to close after performing an action such as Add, Edit, Delete, or Cancel. This event allows you to control the close operation and optionally handle the performed action. Set the event args' `Cancel` property to `true` to stop the editor from closing.
+#### Pattern validation
+
+Input values can be validated against a regular expression by using the `RegexPattern` property.
 
 {% tabs %}
-{% highlight xaml tabtitle="XAML" hl_lines="7" %}
+{% highlight xaml tabtitle="XAML" %}
 <ContentPage   
     . . .
     xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
     <scheduler:SfScheduler x:Name="scheduler"
                            View="Day"
-                           AppointmentEditorMode="Add,Edit"
-                           AppointmentEditorClosing="Scheduler_AppointmentEditorClosing">
+                           AppointmentEditorMode="Add,Edit">
     </scheduler:SfScheduler>
 </ContentPage>
 {% endhighlight %}
-{% highlight c# tabtitle="C#" hl_lines="13" %}
+{% highlight c# tabtitle="C#" hl_lines="16" %}
 using Syncfusion.Maui.Scheduler;
-
 . . .
 public partial class MainPage : ContentPage
 {
     public MainPage()
     {
         InitializeComponent();
-    }
 
-    private void Scheduler_AppointmentEditorClosing(object? sender, AppointmentEditorClosingEventArgs e)
-    {
-        e.Cancel = true;
+        scheduler.EditorValidation = new SchedulerAppointmentEditorValidation()
+        {
+            Subject = new SchedulerFieldValidationRule()
+            {
+                IsRequired = true,
+                MinLength = 5,
+                MaxLength = 20,
+                RegexPattern = @"^[A-Za-z0-9\s]+$"
+            },
+        };
     }
 }
 {% endhighlight %}
 {% endtabs %}
- 
-The [AppointmentEditorClosingEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.AppointmentEditorClosingEventArgs.html) contains details about the operation performed in the editor.
 
-- [Action](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.AppointmentEditorClosingEventArgs.html#Syncfusion_Maui_Scheduler_AppointmentEditorClosingEventArgs_Action) : Indicates the action executed in the editor. Possible values are members of the [AppointmentEditorAction](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.AppointmentEditorAction.html) enum: `Add`, `Edit`, `Delete`, or `Cancel`.
-- [Appointment](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.AppointmentEditorClosingEventArgs.html#Syncfusion_Maui_Scheduler_AppointmentEditorClosingEventArgs_Appointment) : Contains the appointment details associated with the performed action.
-- [Resources](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.AppointmentEditorClosingEventArgs.html#Syncfusion_Maui_Scheduler_AppointmentEditorClosingEventArgs_Resources) : Provides the collection of resources assigned to the appointment. Note the difference from the `Resource` property of `AppointmentEditorOpeningEventArgs` — this is a collection that contains all resources linked to the appointment, not the single resource under a tapped slot.
-- [Handled](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.AppointmentEditorClosingEventArgs.html#Syncfusion_Maui_Scheduler_AppointmentEditorClosingEventArgs_Handled) : Determines whether the scheduler should process the action automatically. When set to `true`, the scheduler skips its default add/edit/delete logic and the action must be persisted manually in the event handler (for example, by writing to a database or remote service).
-- [Cancel](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.AppointmentEditorClosingEventArgs.html#Syncfusion_Maui_Scheduler_AppointmentEditorClosingEventArgs_Cancel) : Set to `true` to keep the editor open and prevent it from closing.
+This configuration allows only letters, numbers, and spaces in the subject field.
+
+![Appointment-editor-pattern-validation-in-.NET-MAUI-SfScheduler](images/appointment-editor/appointment-editor-pattern-validation.png)
+
+#### Custom error messages
+
+Each validation rule supports custom error messages that can be displayed when validation fails.
 
 {% tabs %}
-{% highlight xaml tabtitle="XAML" hl_lines="7" %}
+{% highlight xaml tabtitle="XAML" %}
 <ContentPage   
     . . .
     xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
     <scheduler:SfScheduler x:Name="scheduler"
                            View="Day"
-                           AppointmentEditorMode="Add,Edit"
-                           AppointmentEditorClosing="Scheduler_AppointmentEditorClosing">
+                           AppointmentEditorMode="Add,Edit">
     </scheduler:SfScheduler>
 </ContentPage>
 {% endhighlight %}
-{% highlight c# tabtitle="C#" %}
+{% highlight c# tabtitle="C#" hl_lines="14 16 18 20" %}
 using Syncfusion.Maui.Scheduler;
-
 . . .
 public partial class MainPage : ContentPage
 {
     public MainPage()
     {
         InitializeComponent();
-    }
 
-    private void Scheduler_AppointmentEditorClosing(object? sender, AppointmentEditorClosingEventArgs e)
-    {
-        var appointment = e.Appointment;
-        var action = e.Action;
-        var resources = e.Resources;
+        scheduler.EditorValidation = new SchedulerAppointmentEditorValidation()
+        {
+            Subject = new SchedulerFieldValidationRule()
+            {
+                IsRequired = true,
+                RequiredErrorMessage = "Please enter an appointment title.",
+                MinLength = 5,
+                MinLengthErrorMessage = "The subject must contain at least 5 characters.",
+                MaxLength = 20,
+                MaxLengthErrorMessage = "The subject must contain at most 20 characters.",
+                RegexPattern = @"^[A-Za-z0-9\s]+$",
+                RegexErrorMessage = "The subject can only contain letters, numbers, and spaces."
+            },
+        };
     }
 }
 {% endhighlight %}
 {% endtabs %}
 
-### Recurring Appointment Beginning Edit
+![Appointment-editor-custom-error-message-validation-in-.NET-MAUI-SfScheduler](images/appointment-editor/appointment-editor-custom-error-message.png)
 
-The [RecurringAppointmentBeginningEdit](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SfScheduler.html#Syncfusion_Maui_Scheduler_SfScheduler_RecurringAppointmentBeginningEdit) event occurs when a recurring appointment is edited or deleted. This event lets you control how recurring appointments are modified.
- 
-The [RecurringAppointmentBeginningEditEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.RecurringAppointmentBeginningEditEventArgs.html) contains details about the editing behavior of a recurring appointment.
+#### Validate appointment date and time range
 
-- [EditMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.RecurringAppointmentBeginningEditEventArgs.html#Syncfusion_Maui_Scheduler_RecurringAppointmentBeginningEditEventArgs_EditMode) : Defines how the recurring appointment should be edited.
- 
-#### RecurringAppointmentEditMode Options
-
-- [User](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.RecurringAppointmentEditMode.html#Syncfusion_Maui_Scheduler_RecurringAppointmentEditMode_User) : Displays a dialog prompting whether to edit a single occurrence or the entire series.
-- [Occurrence](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.RecurringAppointmentEditMode.html#Syncfusion_Maui_Scheduler_RecurringAppointmentEditMode_Occurrence) : Edits only the selected occurrence in the series.
-- [Series](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.RecurringAppointmentEditMode.html#Syncfusion_Maui_Scheduler_RecurringAppointmentEditMode_Series) : Edits the entire recurring appointment series.
+The built-in editor automatically validates the selected appointment start and end values. An appointment cannot be saved when the end date or time occurs before the start date or time.
 
 {% tabs %}
-{% highlight xaml tabtitle="XAML" hl_lines="7" %}
+{% highlight xaml tabtitle="XAML" %}
 <ContentPage   
     . . .
     xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
     <scheduler:SfScheduler x:Name="scheduler"
                            View="Day"
-                           AppointmentEditorMode="Add,Edit"
-                           RecurringAppointmentBeginningEdit="Scheduler_RecurringAppointmentBeginningEdit">
+                           AppointmentEditorMode="Add,Edit">
     </scheduler:SfScheduler>
 </ContentPage>
 {% endhighlight %}
-{% highlight c# tabtitle="C#" %}
+{% highlight c# tabtitle="C#" hl_lines="11" %}
 using Syncfusion.Maui.Scheduler;
+. . .
+public partial class MainPage : ContentPage
+{
+    public MainPage()
+    {
+        InitializeComponent();
 
+        scheduler.EditorValidation = new SchedulerAppointmentEditorValidation()
+        {
+            EndTimeBeforeStartTimeErrorMessage = "End time must be later than start time."
+        };
+    }
+}
+{% endhighlight %}
+{% endtabs %}
+
+## Customize the appointment editor using template
+
+The `AppointmentEditorTemplate` property of [SfScheduler](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SfScheduler.html) allows you to replace the built-in appointment editor with your own content. The template is used for both adding and editing appointments. The default value is `null`, which displays the built-in editor.
+
+The binding context of the template is an `AppointmentEditorDetails` object, which has the following members.
+
+<table>
+    <tr>
+        <th>Member</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td>HeaderText</td>
+        <td>Gets the localized heading for the current operation, either create or edit appointment.</td>
+    </tr>
+    <tr>
+        <td>SchedulerAppointment</td>
+        <td>Gets the appointment that is being created or edited. Bind the editor fields to its properties.</td>
+    </tr>
+    <tr>
+        <td>Save()</td>
+        <td>Saves the appointment in the same way as the Save button of the built-in editor.</td>
+    </tr>
+    <tr>
+        <td>Cancel()</td>
+        <td>Discards the changes and closes the editor in the same way as the Cancel button of the built-in editor.</td>
+    </tr>
+    <tr>
+        <td>Close()</td>
+        <td>Closes the editor popup without saving or cancelling.</td>
+    </tr>
+</table>
+
+{% tabs %}
+{% highlight xaml tabtitle="MainPage.xaml" hl_lines="4" %}
+
+<scheduler:SfScheduler x:Name="Scheduler"
+                       View="Week"
+                       AppointmentEditorMode="Add,Edit">
+    <scheduler:SfScheduler.AppointmentEditorTemplate>
+        <DataTemplate>
+            <ScrollView>
+                <Border StrokeThickness="0"
+                        Background="#F8FAFC"
+                        StrokeShape="RoundRectangle 20"
+                        Padding="20">
+                    <VerticalStackLayout Spacing="16">
+                        <!-- Header -->
+                        <Border Background="#6750A4"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 12"
+                                Padding="12">
+                        <Label Text="{Binding HeaderText}"
+                               TextColor="White"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"/>
+                        </Border>
+                        <!-- Subject -->
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Subject"
+                                FontAttributes="Bold"
+                                TextColor="#334155" />
+                            <Entry Placeholder="Enter subject"
+                                Background="#FFFFFF"
+                                Text="{Binding SchedulerAppointment.Subject, Mode=TwoWay}" />
+                        </VerticalStackLayout>
+                        <!-- Start Time -->
+                        <Frame BackgroundColor="#EEF2FF"
+                               CornerRadius="12"
+                               Padding="12">
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="Start Time"
+                                       FontAttributes="Bold"
+                                       TextColor="#4338CA" />
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                                    <DatePicker Date="{Binding SchedulerAppointment.StartTime, Mode=TwoWay}" />
+                                    <TimePicker Grid.Column="1" Time="{Binding SchedulerAppointment.StartTime.TimeOfDay, Mode=TwoWay}" />
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Frame>
+                        <!-- End Time -->
+                        <Frame BackgroundColor="#ECFDF5"
+                               CornerRadius="12"
+                               Padding="12">
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="End Time"
+                                       FontAttributes="Bold"
+                                       TextColor="#047857" />
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                                    <DatePicker Date="{Binding SchedulerAppointment.EndTime, Mode=TwoWay}" />
+                                    <TimePicker Grid.Column="1" Time="{Binding SchedulerAppointment.EndTime.TimeOfDay, Mode=TwoWay}" />
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Frame>
+                        <!-- All-day -->
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="All-Day Event"
+                                   VerticalOptions="Center"
+                                   FontAttributes="Bold"
+                                   TextColor="#334155" />
+                            <Switch Grid.Column="1"
+                                    IsToggled="{Binding SchedulerAppointment.IsAllDay, Mode=TwoWay}" />
+                        </Grid>
+                        <!-- Notes -->
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Notes"
+                                   FontAttributes="Bold"
+                                   TextColor="#334155" />
+                            <Editor HeightRequest="120"
+                                    Placeholder="Add notes"
+                                    Background="#FFFFFF"
+                                    Text="{Binding SchedulerAppointment.Notes, Mode=TwoWay}" />
+                        </VerticalStackLayout>
+                        <!-- Action Buttons -->
+                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                            <Button Text="Save"
+                                    BackgroundColor="#4F46E5"
+                                    TextColor="White"
+                                    CornerRadius="10"
+                                    Clicked="OnEditorSaveClicked" />
+                            <Button Grid.Column="1"
+                                    Text="Cancel"
+                                    BackgroundColor="#EF4444"
+                                    TextColor="White"
+                                    CornerRadius="10"
+                                    Clicked="OnEditorCancelClicked" />
+                            <Button Grid.Column="2"
+                                    Text="Close"
+                                    BackgroundColor="#64748B"
+                                    TextColor="White"
+                                    CornerRadius="10"
+                                    Clicked="OnEditorCloseClicked" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+            </ScrollView>
+        </DataTemplate>
+    </scheduler:SfScheduler.AppointmentEditorTemplate>
+</scheduler:SfScheduler>
+
+{% endhighlight %}
+{% highlight c# tabtitle="MainPage.xaml.cs" %}
+using Syncfusion.Maui.Scheduler;
 . . .
 public partial class MainPage : ContentPage
 {
@@ -552,13 +811,36 @@ public partial class MainPage : ContentPage
         InitializeComponent();
     }
 
-    private void Scheduler_RecurringAppointmentBeginningEdit(object? sender, RecurringAppointmentBeginningEditEventArgs e)
+    private void OnEditorSaveClicked(object sender, EventArgs e)
     {
-        var editMode = e.EditMode;
+        if ((sender as BindableObject)?.BindingContext is AppointmentEditorDetails details)
+        {
+            details.Save();
+        }
+    }
+
+    private void OnEditorCancelClicked(object sender, EventArgs e)
+    {
+        if ((sender as BindableObject)?.BindingContext is AppointmentEditorDetails details)
+        {
+            details.Cancel();
+        }
+    }
+    
+    private void OnEditorCloseClicked(object sender, EventArgs e)
+    {
+        if ((sender as BindableObject)?.BindingContext is AppointmentEditorDetails details)
+        {
+            details.Close();
+        }
     }
 }
 {% endhighlight %}
 {% endtabs %}
+
+![Appointment-editor-template-in-.NET-MAUI-SfScheduler](images/appointment-editor/appointment-editor-template.png)
+
+N> The template edits a copy of the appointment. The changes are applied to the appointment and the data source only when `Save()` is called. The [AppointmentEditorOpening](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SfScheduler.html#Syncfusion_Maui_Scheduler_SfScheduler_AppointmentEditorOpening) and [AppointmentEditorClosing](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SfScheduler.html#Syncfusion_Maui_Scheduler_SfScheduler_AppointmentEditorClosing) events are still raised, and canceling the closing event prevents `Save()` from committing the appointment.
 
 ## Quick Info Template
 
@@ -894,7 +1176,7 @@ public partial class MainPage : ContentPage
 
 ![Quick-Info-Template-In-.NET-MAUI-SfScheduler](images/appointment-editor/quick-info-template.png)
 
-## QuickInfoPopupDetails
+### QuickInfoPopupDetails
 
 The [QuickInfoPopupDetails](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.QuickInfoPopupDetails.html) class provides the data context and action methods available inside the `QuickInfoTemplate`. It exposes the [SchedulerAppointment](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.QuickInfoPopupDetails.html#Syncfusion_Maui_Scheduler_QuickInfoPopupDetails_SchedulerAppointment) associated with the currently displayed quick info popup, along with three methods that mirror the built‑in quick info actions.
 
@@ -955,6 +1237,267 @@ private void OnCloseClicked(object sender, EventArgs e)
     if (((Button)sender).BindingContext is QuickInfoPopupDetails details)
     {
         details.ClosePopup();
+    }
+}
+{% endhighlight %}
+{% endtabs %}
+
+## Change the popup size
+
+The size of the appointment editor and the quick info popup can be customized using the following properties of [SfScheduler](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SfScheduler.html). The default value of all of them is `-1`, which keeps the default size of the platform, including the full screen display on mobile devices.
+
+<table>
+    <tr>
+        <th>Property</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td>AppointmentEditorWidth</td>
+        <td>Sets the width of the appointment editor popup.</td>
+    </tr>
+    <tr>
+        <td>AppointmentEditorHeight</td>
+        <td>Sets the height of the appointment editor popup.</td>
+    </tr>
+    <tr>
+        <td>QuickInfoPopupWidth</td>
+        <td>Sets the width of the quick info popup.</td>
+    </tr>
+    <tr>
+        <td>QuickInfoPopupHeight</td>
+        <td>Sets the height of the quick info popup.</td>
+    </tr>
+</table>
+
+{% tabs %}
+{% highlight xaml tabtitle="MainPage.xaml" hl_lines="3 4 5 6" %}
+
+<scheduler:SfScheduler x:Name="Scheduler"
+                       View="Week"
+                       AppointmentEditorWidth="720"
+                       AppointmentEditorHeight="640"
+                       QuickInfoPopupWidth="420"
+                       QuickInfoPopupHeight="360" />
+
+{% endhighlight %}
+{% highlight c# tabtitle="MainPage.xaml.cs" hl_lines="9 10 11 12" %}
+using Syncfusion.Maui.Scheduler;
+
+. . .
+public partial class MainPage : ContentPage
+{
+    public MainPage()
+    {
+        InitializeComponent();
+        this.Scheduler.AppointmentEditorWidth = 720;
+        this.Scheduler.AppointmentEditorHeight = 640;
+        this.Scheduler.QuickInfoPopupWidth = 420;
+        this.Scheduler.QuickInfoPopupHeight = 360;
+    }
+}
+
+{% endhighlight %}
+{% endtabs %}
+
+N> A value greater than zero is limited to the available window area, so that the popup is always visible. The sizes are applied to both the built-in and the custom editor, and they can be changed at runtime.
+
+## Events
+
+### Appointment Editor Opening
+
+The [AppointmentEditorOpening](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SfScheduler.html#Syncfusion_Maui_Scheduler_SfScheduler_AppointmentEditorOpening) event is raised before the appointment editor dialog appears. It occurs when an appointment is double‑tapped for modification or when a time slot is double‑tapped to create a new appointment. Set the event args' `Cancel` property to `true` to prevent the editor from opening.
+
+{% tabs %}
+{% highlight xaml tabtitle="XAML" hl_lines="7" %}
+<ContentPage   
+    . . .
+    xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
+    <scheduler:SfScheduler x:Name="scheduler"
+                           View="Day"
+                           AppointmentEditorMode="Add,Edit"
+                           AppointmentEditorOpening="Scheduler_AppointmentEditorOpening">
+    </scheduler:SfScheduler>
+</ContentPage>
+{% endhighlight %}
+{% highlight c# tabtitle="C#" hl_lines="13" %}
+using Syncfusion.Maui.Scheduler;
+
+. . .
+public partial class MainPage : ContentPage
+{
+    public MainPage()
+    {
+        InitializeComponent();
+    }
+
+    private void Scheduler_AppointmentEditorOpening(object? sender, AppointmentEditorOpeningEventArgs e)
+    {
+        e.Cancel = true;
+    }
+}
+{% endhighlight %}
+{% endtabs %}
+
+The [AppointmentEditorOpeningEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.AppointmentEditorOpeningEventArgs.html) provides information about the editor opening operation.
+
+- [Appointment](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.AppointmentEditorOpeningEventArgs.html#Syncfusion_Maui_Scheduler_AppointmentEditorOpeningEventArgs_Appointment) : Retrieves the appointment that is being edited. The value will be null when the editor is opened to create a new appointment.
+- [DateTime](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.AppointmentEditorOpeningEventArgs.html#Syncfusion_Maui_Scheduler_AppointmentEditorOpeningEventArgs_DateTime) : Indicates the date and time of the selected time slot.
+- [Resource](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.AppointmentEditorOpeningEventArgs.html#Syncfusion_Maui_Scheduler_AppointmentEditorOpeningEventArgs_Resource) : Returns the resource associated with the appointment. This is the single resource under the tapped time slot. When the editor is opened without a resource context, the value is null.
+- [RecurringAppointmentEditMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.AppointmentEditorOpeningEventArgs.html#Syncfusion_Maui_Scheduler_AppointmentEditorOpeningEventArgs_RecurringAppointmentEditMode) : Specifies the edit mode applied when modifying a recurring appointment.
+- [Cancel](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.AppointmentEditorOpeningEventArgs.html#Syncfusion_Maui_Scheduler_AppointmentEditorOpeningEventArgs_Cancel) : Set to `true` to prevent the appointment editor from opening.
+
+{% tabs %}
+{% highlight xaml tabtitle="XAML" hl_lines="7" %}
+<ContentPage   
+    . . .
+    xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
+    <scheduler:SfScheduler x:Name="scheduler"
+                           View="Day"
+                           AppointmentEditorMode="Add,Edit"
+                           AppointmentEditorOpening="Scheduler_AppointmentEditorOpening">
+    </scheduler:SfScheduler>
+</ContentPage>
+{% endhighlight %}
+{% highlight c# tabtitle="C#" %}
+using Syncfusion.Maui.Scheduler;
+
+. . .
+public partial class MainPage : ContentPage
+{
+    public MainPage()
+    {
+        InitializeComponent();
+    }
+
+    private void Scheduler_AppointmentEditorOpening(object? sender, AppointmentEditorOpeningEventArgs e)
+    {
+        var appointment = e.Appointment;
+        var dateTime = e.DateTime;
+        var resource = e.Resource;
+        var recurringAppointmentEditMode = e.RecurringAppointmentEditMode;
+        // To prevent the editor from opening, uncomment the line below.
+        // e.Cancel = true;
+    }
+}
+{% endhighlight %}
+{% endtabs %}
+
+### Appointment Editor Closing
+
+The [AppointmentEditorClosing](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SfScheduler.html#Syncfusion_Maui_Scheduler_SfScheduler_AppointmentEditorClosing) event is triggered when the appointment editor is about to close after performing an action such as Add, Edit, Delete, or Cancel. This event allows you to control the close operation and optionally handle the performed action. Set the event args' `Cancel` property to `true` to stop the editor from closing.
+
+{% tabs %}
+{% highlight xaml tabtitle="XAML" hl_lines="7" %}
+<ContentPage   
+    . . .
+    xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
+    <scheduler:SfScheduler x:Name="scheduler"
+                           View="Day"
+                           AppointmentEditorMode="Add,Edit"
+                           AppointmentEditorClosing="Scheduler_AppointmentEditorClosing">
+    </scheduler:SfScheduler>
+</ContentPage>
+{% endhighlight %}
+{% highlight c# tabtitle="C#" hl_lines="13" %}
+using Syncfusion.Maui.Scheduler;
+
+. . .
+public partial class MainPage : ContentPage
+{
+    public MainPage()
+    {
+        InitializeComponent();
+    }
+
+    private void Scheduler_AppointmentEditorClosing(object? sender, AppointmentEditorClosingEventArgs e)
+    {
+        e.Cancel = true;
+    }
+}
+{% endhighlight %}
+{% endtabs %}
+ 
+The [AppointmentEditorClosingEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.AppointmentEditorClosingEventArgs.html) contains details about the operation performed in the editor.
+
+- [Action](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.AppointmentEditorClosingEventArgs.html#Syncfusion_Maui_Scheduler_AppointmentEditorClosingEventArgs_Action) : Indicates the action executed in the editor. Possible values are members of the [AppointmentEditorAction](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.AppointmentEditorAction.html) enum: `Add`, `Edit`, `Delete`, or `Cancel`.
+- [Appointment](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.AppointmentEditorClosingEventArgs.html#Syncfusion_Maui_Scheduler_AppointmentEditorClosingEventArgs_Appointment) : Contains the appointment details associated with the performed action.
+- [Resources](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.AppointmentEditorClosingEventArgs.html#Syncfusion_Maui_Scheduler_AppointmentEditorClosingEventArgs_Resources) : Provides the collection of resources assigned to the appointment. Note the difference from the `Resource` property of `AppointmentEditorOpeningEventArgs` — this is a collection that contains all resources linked to the appointment, not the single resource under a tapped slot.
+- [Handled](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.AppointmentEditorClosingEventArgs.html#Syncfusion_Maui_Scheduler_AppointmentEditorClosingEventArgs_Handled) : Determines whether the scheduler should process the action automatically. When set to `true`, the scheduler skips its default add/edit/delete logic and the action must be persisted manually in the event handler (for example, by writing to a database or remote service).
+- [Cancel](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.AppointmentEditorClosingEventArgs.html#Syncfusion_Maui_Scheduler_AppointmentEditorClosingEventArgs_Cancel) : Set to `true` to keep the editor open and prevent it from closing.
+
+{% tabs %}
+{% highlight xaml tabtitle="XAML" hl_lines="7" %}
+<ContentPage   
+    . . .
+    xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
+    <scheduler:SfScheduler x:Name="scheduler"
+                           View="Day"
+                           AppointmentEditorMode="Add,Edit"
+                           AppointmentEditorClosing="Scheduler_AppointmentEditorClosing">
+    </scheduler:SfScheduler>
+</ContentPage>
+{% endhighlight %}
+{% highlight c# tabtitle="C#" %}
+using Syncfusion.Maui.Scheduler;
+
+. . .
+public partial class MainPage : ContentPage
+{
+    public MainPage()
+    {
+        InitializeComponent();
+    }
+
+    private void Scheduler_AppointmentEditorClosing(object? sender, AppointmentEditorClosingEventArgs e)
+    {
+        var appointment = e.Appointment;
+        var action = e.Action;
+        var resources = e.Resources;
+    }
+}
+{% endhighlight %}
+{% endtabs %}
+
+### Recurring Appointment Beginning Edit
+
+The [RecurringAppointmentBeginningEdit](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SfScheduler.html#Syncfusion_Maui_Scheduler_SfScheduler_RecurringAppointmentBeginningEdit) event occurs when a recurring appointment is edited or deleted. This event lets you control how recurring appointments are modified.
+ 
+The [RecurringAppointmentBeginningEditEventArgs](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.RecurringAppointmentBeginningEditEventArgs.html) contains details about the editing behavior of a recurring appointment.
+
+- [EditMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.RecurringAppointmentBeginningEditEventArgs.html#Syncfusion_Maui_Scheduler_RecurringAppointmentBeginningEditEventArgs_EditMode) : Defines how the recurring appointment should be edited.
+ 
+#### RecurringAppointmentEditMode Options
+
+- [User](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.RecurringAppointmentEditMode.html#Syncfusion_Maui_Scheduler_RecurringAppointmentEditMode_User) : Displays a dialog prompting whether to edit a single occurrence or the entire series.
+- [Occurrence](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.RecurringAppointmentEditMode.html#Syncfusion_Maui_Scheduler_RecurringAppointmentEditMode_Occurrence) : Edits only the selected occurrence in the series.
+- [Series](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.RecurringAppointmentEditMode.html#Syncfusion_Maui_Scheduler_RecurringAppointmentEditMode_Series) : Edits the entire recurring appointment series.
+
+{% tabs %}
+{% highlight xaml tabtitle="XAML" hl_lines="7" %}
+<ContentPage   
+    . . .
+    xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
+    <scheduler:SfScheduler x:Name="scheduler"
+                           View="Day"
+                           AppointmentEditorMode="Add,Edit"
+                           RecurringAppointmentBeginningEdit="Scheduler_RecurringAppointmentBeginningEdit">
+    </scheduler:SfScheduler>
+</ContentPage>
+{% endhighlight %}
+{% highlight c# tabtitle="C#" %}
+using Syncfusion.Maui.Scheduler;
+
+. . .
+public partial class MainPage : ContentPage
+{
+    public MainPage()
+    {
+        InitializeComponent();
+    }
+
+    private void Scheduler_RecurringAppointmentBeginningEdit(object? sender, RecurringAppointmentBeginningEditEventArgs e)
+    {
+        var editMode = e.EditMode;
     }
 }
 {% endhighlight %}
