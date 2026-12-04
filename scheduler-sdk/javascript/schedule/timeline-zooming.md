@@ -10,15 +10,15 @@ domainurl: https://help.syncfusion.com/scheduler-sdk
 
 # Timeline Zooming in JavaScript Scheduler
 
-Timeline Zooming lets users change the time range and detail of a Timeline view without leaving the Scheduler. You define an ordered list of zoom presets. Each preset is a Timeline layout, such as a month with narrow columns or a day with hourly slots. Users move between presets with Ctrl + mouse wheel or a pinch gesture. Your code can switch presets through a property.
+Timeline Zooming allows users to switch between different Timeline views and levels of detail without leaving the Scheduler. Users can move seamlessly from a high-level schedule overview to a more detailed time-based view using predefined zoom levels.
 
-Use Timeline Zooming when users need both an overview and detailed planning in the same schedule, for example to scan a month of bookings and then inspect a single day.
+Timeline Zooming is useful when users need to quickly switch between long-range planning and detailed scheduling within the same timeline.
 
-## Enable Timeline Zooming
+## Configure Timeline Zooming
 
-Timeline Zooming is on when the [`zoomLevels`](https://ej2.syncfusion.com/documentation/api/schedule#zoomlevels) collection has at least one preset. An empty or unset collection turns the feature off.
+Timeline Zooming is enabled by defining one or more presets in the [`zoomLevels`](https://ej2.syncfusion.com/documentation/api/schedule#zoomlevels) collection. Each preset represents a Timeline configuration with its own view, interval, and timescale settings.
 
-Each preset supports these fields:
+The `zoomLevels` collection supports the following fields:
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -30,9 +30,11 @@ Each preset supports these fields:
 | `timeScale` | Object | Time slot settings (`enable`, `interval`, `slotCount`) for the day-based presets. |
 | `orientation` | String | Orientation of the `TimelineYear` preset. Only `Vertical` is accepted. |
 
-Set [`zoomLevel`](https://ej2.syncfusion.com/documentation/api/schedule#zoomlevel) to the `key` of a preset to make it active. If it is not set or does not match, the first valid preset is used. Presets are ordered from the broadest to the finest: Ctrl + mouse wheel up or a two-finger pinch out zooms in, and Ctrl + mouse wheel down or a pinch in zooms out.
+Use the [`zoomLevel`](https://ej2.syncfusion.com/documentation/api/schedule#zoomlevel) property to define the initially active preset. When no valid preset is specified, the Scheduler uses the first preset in the collection.
 
-The following example defines Month, Week, and Day presets and starts on the Month preset.
+Users can navigate between zoom levels using Ctrl + mouse wheel or pinch gestures. Zooming follows the order in which presets are defined within the zoomLevels collection.
+
+The following example defines Month, Week, and Day presets and initially displays the Month preset.
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}
