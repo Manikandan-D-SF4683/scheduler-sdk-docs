@@ -14,7 +14,7 @@ Fixed rows keep resource rows pinned at the top of Timeline views while the rema
 
 Use fixed rows when certain resources need to remain in view, such as meeting rooms, support teams, critical equipment, or personal schedules.
 
-To enable fixed rows, inject the `FixedRows` module, configure resource grouping, and set `enable` to `true` in the `fixedRows` property of the [`group`](https://ej2.syncfusion.com/documentation/api/schedule/group) configuration. Fixed rows are available in Timeline Day, Timeline Week, Timeline Work Week, Timeline Month, and Timeline Year views with Vertical orientation.
+To enable fixed rows, inject the `FixedRows` module, configure resource grouping, and set `enable` to `true` in the `fixedRows` property of the [`group`](https://ej2.syncfusion.com/documentation/api/schedule/group) configuration.
 
 Resources whose [`fixedField`](https://ej2.syncfusion.com/documentation/api/schedule/resources#fixedfield) value is set to `true` are initially displayed in the fixed region. Users can also pin or unpin rows dynamically during interaction. At least one resource row always remains in the scrollable region.
 
