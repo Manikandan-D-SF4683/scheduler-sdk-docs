@@ -55,6 +55,15 @@ const eventData = [
     },
 ];
 
+const eventSettings = {
+    dataSource: eventData,
+    enableBuffer: true,
+    fields: {
+        bufferBefore: { name: 'bufferBefore' },
+        bufferAfter: { name: 'bufferAfter' },
+    },
+};
+
 function App() {
     return (
         <ScheduleComponent
@@ -63,14 +72,7 @@ function App() {
             currentView='Week'
             selectedDate={new Date(currentYear, 0, 22)}
             timeScale={{ enable: true, interval: 60, slotCount: 2 }}
-            eventSettings={{
-                dataSource: eventData,
-                enableBuffer: true,
-                fields: {
-                    bufferBefore: { name: 'bufferBefore' },
-                    bufferAfter: { name: 'bufferAfter' },
-                },
-            }}
+            eventSettings={eventSettings}
         >
             <Inject services={[Day, Week, WorkWeek, DragAndDrop, Resize]} />
         </ScheduleComponent>
