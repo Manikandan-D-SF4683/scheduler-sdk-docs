@@ -1548,75 +1548,74 @@ N>
 
 ### Sticky view header for custom view header template
 
-The custom view header remains visible while scrolling horizontally in the timeline day, timeline week, and timeline workweek views. This behavior is applied automatically when the `ViewHeaderTemplate` property of `TimelineView` is configured.
+The custom view header remains visible while scrolling horizontally in the timeline day, timeline week, and timeline workweek views. This behavior is applied automatically when the [ViewHeaderTemplate](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SchedulerTimeSlotView.html#Syncfusion_Maui_Scheduler_SchedulerTimeSlotView_ViewHeaderTemplate) property of [TimelineView](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SchedulerTimelineView.html) is configured.
 
 {% tabs %}
-{% highlight XAML %}
+{% highlight XAML hl_lines="9 10 11 12 13 14 15 16 17 18 19" %}
 
-<ContentPage
- . . .
- xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
+<ContentPage   
+    . . .
+    xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
 
- <scheduler:SfScheduler x:Name="scheduler"
- View="TimelineWeek">
- <scheduler:SfScheduler.TimelineView>
- <scheduler:SchedulerTimelineView>
- <scheduler:SchedulerTimelineView.ViewHeaderTemplate>
- <DataTemplate>
- <Grid Background="MediumPurple" Padding="8,0">
- <Label
- HorizontalOptions="Start"
- VerticalOptions="Center"
- TextColor="White"
- Text="{Binding StringFormat='{0:dddd, MMMM dd}'}" />
- </Grid>
- </DataTemplate>
- </scheduler:SchedulerTimelineView.ViewHeaderTemplate>
- </scheduler:SchedulerTimelineView>
- </scheduler:SfScheduler.TimelineView>
- </scheduler:SfScheduler>
+    <scheduler:SfScheduler x:Name="scheduler" 
+                           View="TimelineWeek">
+        <scheduler:SfScheduler.TimelineView>
+            <scheduler:SchedulerTimelineView>
+                <scheduler:SchedulerTimelineView.ViewHeaderTemplate>
+                    <DataTemplate>
+                        <Grid Background="MediumPurple" Padding="8,0">
+                            <Label HorizontalOptions="Start"
+                                   VerticalOptions="Center"
+                                   TextColor="White"
+                                   Text="{Binding StringFormat='{0:dddd, MMMM dd}'}" />
+                        </Grid>
+                    </DataTemplate>
+                </scheduler:SchedulerTimelineView.ViewHeaderTemplate>
+            </scheduler:SchedulerTimelineView>
+        </scheduler:SfScheduler.TimelineView>
+    </scheduler:SfScheduler>
 </ContentPage>
 
 {% endhighlight %}
-{% highlight C# %}
+{% highlight C# hl_lines="13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35" %}
 
 using Syncfusion.Maui.Scheduler;
 
 . . .
 public partial class MainPage : ContentPage
 {
- public MainPage()
- {
- InitializeComponent();
- SfScheduler scheduler = new SfScheduler();
- scheduler.View = SchedulerView.TimelineWeek;
- scheduler.TimelineView = new SchedulerTimelineView
- {
- ViewHeaderTemplate = new DataTemplate(() =>
- {
- var label = new Label
- {
- HorizontalOptions = LayoutOptions.Start,
- VerticalOptions = LayoutOptions.Center,
- TextColor = Colors.White
- };
+    public MainPage()
+    {
+        InitializeComponent();
+        SfScheduler scheduler = new SfScheduler();
+        scheduler.View = SchedulerView.TimelineWeek;
+        scheduler.TimelineView = new SchedulerTimelineView
+        {
+            ViewHeaderTemplate = new DataTemplate(() =>
+            {
+                var label = new Label
+                {
+                    HorizontalOptions = LayoutOptions.Start,
+                    VerticalOptions = LayoutOptions.Center,
+                    TextColor = Colors.White
+                };
 
- label.SetBinding(
- Label.TextProperty,
- new Binding(
- ".",
- stringFormat: "{0:dddd, MMMM dd}"));
+                label.SetBinding(
+                    Label.TextProperty,
+                    new Binding(
+                        ".",
+                        stringFormat: "{0:dddd, MMMM dd}"));
 
- return new Grid
- {
- Background = Colors.MediumPurple,
- Padding = new Thickness(8, 0),
- Children = { label }
- };
- })
- };
- this.Content = scheduler;
- }
+                return new Grid
+                {
+                    Background = Colors.MediumPurple,
+                    Padding = new Thickness(8, 0),
+                    Children = { label }
+                };
+            })
+        };
+        this.Content = scheduler;
+    }
 }
 
 {% endhighlight %}

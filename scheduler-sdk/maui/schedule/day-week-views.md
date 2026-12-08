@@ -294,7 +294,7 @@ The all-day panel supports vertical scrolling when the expanded panel contains m
 Set the [ShowAllDay](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SchedulerDaysView.html#Syncfusion_Maui_Scheduler_SchedulerDaysView_ShowAllDay) property of the [DaysView](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SchedulerDaysView.html) to `True` to display the all-day panel. Set the [AllDayAppointmentHeight](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SchedulerDaysView.html#Syncfusion_Maui_Scheduler_SchedulerDaysView_AllDayAppointmentHeight) property to control the height of each all-day appointment. When the appointments exceed the panel height, the panel scrolls vertically.
 
 {% tabs %}
-{% highlight XAML hl_lines="8 9" %}
+{% highlight XAML hl_lines="9 10" %}
 
 <ContentPage   
     . . .

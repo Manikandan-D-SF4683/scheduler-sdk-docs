@@ -268,7 +268,7 @@ public partial class MainPage : ContentPage
 The [HeaderToolTipTemplate](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SchedulerHeaderView.html#Syncfusion_Maui_Scheduler_SchedulerHeaderView_HeaderToolTipTemplate) property lets you replace the default tooltip content with a custom layout. It applies only when [IsHeaderToolTipEnabled](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SchedulerHeaderView.html#Syncfusion_Maui_Scheduler_SchedulerHeaderView_IsHeaderToolTipEnabled) is `true`.
 
 {% tabs %}
-{% highlight XAML hl_lines="9 10 11 12 13 14" %}
+{% highlight XAML hl_lines="9 10 11 12 13 14 15 16" %}
 
 <ContentPage   
     . . .
