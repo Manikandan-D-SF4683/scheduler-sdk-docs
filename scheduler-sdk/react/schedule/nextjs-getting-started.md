@@ -335,7 +335,7 @@ To learn more about the functionality of the Schedule component, refer to the [S
 
 ## See also
 
-* [Module injection](./module-injection.md) - View and feature module setup
-* [Resources](./resources.md) - Configure grouped resources
-* [Views](./views.md) - View types and behavior
-* [Appointments and event data handling](./appointments.md) - Work with scheduler data
+* [Module injection](./module-injection) - View and feature module setup
+* [Resources](./resources) - Configure grouped resources
+* [Views](./views) - View types and behavior
+* [Appointments and event data handling](./appointments) - Work with scheduler data

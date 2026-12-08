@@ -342,5 +342,5 @@ export class App {
 
 ## See also
 
-* [Explore available views and their customization options](./views.md)
-* [Explore appointments and event data handling](./appointments.md)
+* [Explore available views and their customization options](./views)
+* [Explore appointments and event data handling](./appointments)
