@@ -198,7 +198,7 @@ The development server will start and the application will be accessible in your
 
 ## See also
 
-* [Getting Started with the Syncfusion<sup style="font-size:70%">&reg;</sup> React UI Component](../getting-started/quick-start) - Main React setup guide
-* [Module injection](./module-injection.md) - Configure Scheduler modules
-* [Views](./views.md) - View options and behavior
-* [Resources](./resources.md) - Resource grouping examples
+* [Getting Started with the Syncfusion<sup style="font-size:70%">&reg;</sup> React UI Component](./getting-started) - Main React setup guide
+* [Module injection](./module-injection) - Configure Scheduler modules
+* [Views](./views) - View options and behavior
+* [Resources](./resources) - Resource grouping examples
