@@ -16,17 +16,15 @@ Timeline Zooming is useful when users need to quickly switch between long-range 
 
 ## Configure Timeline Zooming
 
-Timeline Zooming is enabled by defining one or more presets in the [`zoomLevels`](https://ej2.syncfusion.com/documentation/api/schedule#zoomlevels) collection. Each zoom level represents a Timeline view configuration, identified by a unique `key` and the Timeline view it renders through `option`.
+Timeline Zooming is enabled by defining one or more presets in the [`zoomLevels`](https://ej2.syncfusion.com/documentation/api/schedule#zoomlevels) collection. Each zoom level represents a Timeline view configuration. When users zoom in or out, the Scheduler switches between these predefined levels in the order they are defined.
 
-Timeline Zooming reuses the existing Timeline view rendering logic. It does not introduce its own view settings, so the Timeline view settings you already use, such as `interval`, `timeScale`, and `cellWidth`, continue to work within a zoom level. See [Views](./views) and [Timescale Customization](./timescale) for the available settings.
-
-In the sample, `cellWidth` is the main property used to show zooming. Each Timeline view has three zoom levels with increasing cell widths (40, 80, and 120). Zooming in widens the cells within the same view first, and then moves on to the next view: Timeline Month, then Timeline Week, then Timeline Day.
+The `cellWidth` property can be used to control the visual scale of each zoom level. By gradually increasing the cell width or switching between Timeline views with different levels of detail, you can create a smooth zooming experience.
 
 Use the [`zoomLevel`](https://ej2.syncfusion.com/documentation/api/schedule#zoomlevel) property to define the initially active preset. When no valid preset is specified, the Scheduler uses the first preset in the collection.
 
-Users can navigate between zoom levels using Ctrl + mouse wheel or pinch gestures. Zooming follows the order in which presets are defined within the zoomLevels collection.
+Users can navigate between zoom levels using Ctrl + mouse wheel or pinch gestures. Zooming follows the order in which presets are defined within the `zoomLevels` collection.
 
-The following example defines three zoom levels for each of the Timeline Month, Week, and Day views and initially displays the first Month level.
+The following example uses multiple zoom levels with increasing `cellWidth` values for Timeline Month, Timeline Week, and Timeline Day views. Zooming first expands the current view and then transitions to the next level of detail. The initial zoom level is set to the first Timeline Month preset.
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}
