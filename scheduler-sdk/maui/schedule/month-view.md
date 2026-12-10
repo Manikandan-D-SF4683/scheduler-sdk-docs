@@ -285,23 +285,23 @@ public partial class MainPage : ContentPage
 
 ## Render appointments based on start and end times in month view
 
-Appointments in the month view can be positioned and sized based on their start and end times by setting the `RenderAppointmentsBasedOnTime` property of `MonthView` to `true`. By default, the value is `false`, and appointments are displayed across the full width of the corresponding day cells. This property works only when the [AppointmentDisplayMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SchedulerMonthView.html#Syncfusion_Maui_Scheduler_SchedulerMonthView_AppointmentDisplayMode) is set to `Text`. With the `None` or `Indicator` display mode, appointments are not positioned by their start and end times.
+Appointments in the month view can be positioned and sized based on their start and end times by setting the [RenderAppointmentsBasedOnTime](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SchedulerMonthView.html#Syncfusion_Maui_Scheduler_SchedulerMonthView_RenderAppointmentsBasedOnTime) property of [MonthView](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SchedulerMonthView.html) to `true`. By default, the value is `false`, and appointments are displayed across the full width of the corresponding day cells. This property works only when the [AppointmentDisplayMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SchedulerMonthView.html#Syncfusion_Maui_Scheduler_SchedulerMonthView_AppointmentDisplayMode) is set to `Text`. With the `None` or `Indicator` display mode, appointments are not positioned by their start and end times.
 
 {% tabs %}
 {% highlight XAML hl_lines="9 10" %}
 
-<ContentPage 
- . . .
- xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
+<ContentPage   
+    . . .
+    xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
 
- <scheduler:SfScheduler x:Name="scheduler" 
- View="Month">
- <scheduler:SfScheduler.MonthView>
- <scheduler:SchedulerMonthView
- AppointmentDisplayMode="Text"
- RenderAppointmentsBasedOnTime="True" />
- </scheduler:SfScheduler.MonthView>
- </scheduler:SfScheduler>
+    <scheduler:SfScheduler x:Name="scheduler" 
+                           View="Month">
+        <scheduler:SfScheduler.MonthView>
+            <scheduler:SchedulerMonthView
+                            AppointmentDisplayMode="Text"
+                            RenderAppointmentsBasedOnTime="True" />
+        </scheduler:SfScheduler.MonthView>
+    </scheduler:SfScheduler>
 </ContentPage>
 
 {% endhighlight %}
@@ -312,20 +312,19 @@ using Syncfusion.Maui.Scheduler;
 . . .
 public partial class MainPage : ContentPage
 {
- public MainPage()
- {
- InitializeComponent();
- SfScheduler scheduler = new SfScheduler();
- scheduler.View = SchedulerView.Month;
- scheduler.MonthView.AppointmentDisplayMode =
- SchedulerMonthAppointmentDisplayMode.Text;
- scheduler.MonthView.RenderAppointmentsBasedOnTime = true;
- this.Content = scheduler;
- }
+    public MainPage()
+    {
+        InitializeComponent();
+        SfScheduler scheduler = new SfScheduler();
+        scheduler.View = SchedulerView.Month;
+        scheduler.MonthView.AppointmentDisplayMode = SchedulerMonthAppointmentDisplayMode.Text;
+        scheduler.MonthView.RenderAppointmentsBasedOnTime = true;
+        this.Content = scheduler;
+    }
 }
 
 {% endhighlight %}
-{% endtabs %}   
+{% endtabs %}
 
 ![render-appointment-based-on-actual-start-and-end-time-in- .NET MAUI SfScheduler ](images/month-view/month-view-time-based-rendering.png)
 

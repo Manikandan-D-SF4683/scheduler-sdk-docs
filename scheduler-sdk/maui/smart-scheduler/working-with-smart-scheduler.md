@@ -746,6 +746,6 @@ View switching honors the [AllowedViews](https://help.syncfusion.com/cr/maui/Syn
 
 ## Smart rescheduling
 
-The Smart Scheduler allows users to reschedule multiple matching appointments using a single natural language request in the assist view. Include terms such as **all** or **every** in the request to reschedule every matching appointment.
+The Smart Scheduler allows users to reschedule multiple matching appointments using a single natural language request in the assist view. Include terms such as `all` or `every` in the request to reschedule every matching appointment.
 
 ![Smart rescheduling in .NET MAUI AI-Powered Scheduler.](images/working-with-smart-scheduler/maui-smart-scheduler-view-smart-reschedule.gif)
