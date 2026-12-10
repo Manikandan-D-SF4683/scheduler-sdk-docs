@@ -25,7 +25,7 @@ Use Exact when visualizing precise appointment duration is important. Use Slot w
 
 Use the [`placement`](https://ej2.syncfusion.com/documentation/api/schedule/eventSettings#placement) property in `eventSettings` to configure the default event placement behavior. To override the behavior for a specific view, use the [`eventPlacement`](https://ej2.syncfusion.com/documentation/api/schedule/views#eventplacement) property within that view configuration.
 
-The following example configures `Exact` placement for Timeline Month and Month views.
+In the following example, `Exact` placement is configured globally through `eventSettings.placement`, so the Timeline Month view uses it. The Month view overrides the global behavior with `eventPlacement: 'Slot'`. This shows how a view-specific setting takes precedence over the default placement.
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}

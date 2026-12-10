@@ -16,25 +16,17 @@ Timeline Zooming is useful when users need to quickly switch between long-range 
 
 ## Configure Timeline Zooming
 
-Timeline Zooming is enabled by defining one or more presets in the [`zoomLevels`](https://ej2.syncfusion.com/documentation/api/schedule#zoomlevels) collection. Each preset represents a Timeline configuration with its own view, interval, and timescale settings.
+Timeline Zooming is enabled by defining one or more presets in the [`zoomLevels`](https://ej2.syncfusion.com/documentation/api/schedule#zoomlevels) collection. Each zoom level represents a Timeline view configuration, identified by a unique `key` and the Timeline view it renders through `option`.
 
-The `zoomLevels` collection supports the following fields:
+Timeline Zooming reuses the existing Timeline view rendering logic. It does not introduce its own view settings, so the Timeline view settings you already use, such as `interval`, `timeScale`, and `cellWidth`, continue to work within a zoom level. See [Views](./views) and [Timescale Customization](./timescale) for the available settings.
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `key` | String | Unique identifier of the preset. Required. |
-| `option` | String | Timeline view the preset renders. Use `TimelineDay`, `TimelineWeek`, `TimelineWorkWeek`, `TimelineMonth`, or `TimelineYear`. |
-| `displayName` | String | Display text of the preset. |
-| `interval` | Number | Number of days, weeks, or months the view spans, as in the [`views`](https://ej2.syncfusion.com/documentation/api/schedule/views#interval) property. |
-| `cellWidth` | Number | Pixel width of each Timeline column in this preset. |
-| `timeScale` | Object | Time slot settings (`enable`, `interval`, `slotCount`) for the day-based presets. |
-| `orientation` | String | Orientation of the `TimelineYear` preset. Only `Vertical` is accepted. |
+In the sample, `cellWidth` is the main property used to show zooming. Each Timeline view has three zoom levels with increasing cell widths (40, 80, and 120). Zooming in widens the cells within the same view first, and then moves on to the next view: Timeline Month, then Timeline Week, then Timeline Day.
 
 Use the [`zoomLevel`](https://ej2.syncfusion.com/documentation/api/schedule#zoomlevel) property to define the initially active preset. When no valid preset is specified, the Scheduler uses the first preset in the collection.
 
 Users can navigate between zoom levels using Ctrl + mouse wheel or pinch gestures. Zooming follows the order in which presets are defined within the zoomLevels collection.
 
-The following example defines Month, Week, and Day presets and initially displays the Month preset.
+The following example defines three zoom levels for each of the Timeline Month, Week, and Day views and initially displays the first Month level.
 
 {% tabs %}
 {% highlight js tabtitle="index.js" %}
