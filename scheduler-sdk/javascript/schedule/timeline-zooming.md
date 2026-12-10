@@ -18,7 +18,7 @@ Timeline Zooming is useful when users need to quickly switch between long-range 
 
 Timeline Zooming is enabled by defining one or more presets in the [`zoomLevels`](https://ej2.syncfusion.com/documentation/api/schedule#zoomlevels) collection. Each zoom level represents a Timeline view configuration. When users zoom in or out, the Scheduler switches between these predefined levels in the order they are defined.
 
-The `cellWidth` property can be used to control the visual scale of each zoom level. By gradually increasing the cell width or switching between Timeline views with different levels of detail, you can create a smooth zooming experience.
+The [`cellWidth`](https://ej2.syncfusion.com/documentation/api/schedule/views#cellwidth) property can be used to control the visual scale of each zoom level. By gradually increasing the cell width or switching between Timeline views with different levels of detail, you can create a smooth zooming experience.
 
 Use the [`zoomLevel`](https://ej2.syncfusion.com/documentation/api/schedule#zoomlevel) property to define the initially active preset. When no valid preset is specified, the Scheduler uses the first preset in the collection.
 
