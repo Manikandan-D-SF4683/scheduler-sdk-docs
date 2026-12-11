@@ -1088,7 +1088,7 @@ The current time indicator can be drawn below the appointments by setting the [O
     <scheduler:SfScheduler x:Name="scheduler" 
                            View="TimelineWeek">
         <scheduler:SfScheduler.CurrentTimeIndicatorSettings>
-            <scheduler:SchedulerCurrentTimeIndicator OnTop="False" />
+            <scheduler:SchedulerCurrentTimeIndicator OnTop="True" />
         </scheduler:SfScheduler.CurrentTimeIndicatorSettings>
     </scheduler:SfScheduler>
 </ContentPage>
@@ -1108,7 +1108,7 @@ public partial class MainPage : ContentPage
         scheduler.View = SchedulerView.TimelineWeek;
         scheduler.CurrentTimeIndicatorSettings = new SchedulerCurrentTimeIndicator
         {
-            OnTop = false
+            OnTop = true
         };
         this.Content = scheduler;
     }
@@ -1213,7 +1213,7 @@ N>
 
 ## Render appointments based on start and end times in timeline month view
 
-Appointments in the timeline month view can be positioned and sized based on their start and end times by setting the [RenderAppointmentsBasedOnTime](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SchedulerTimelineView.html#Syncfusion_Maui_Scheduler_SchedulerTimelineView_RenderAppointmentsBasedOnTime) property of [TimelineView](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SchedulerTimelineView.html) to `true`. By default, the value is `false`, and appointments are displayed across the full width of the corresponding day cells. This property works only when the [AppointmentDisplayMode](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SchedulerTimelineView.html) is set to `Text`. With the `None` or `Indicator` display mode, appointments are not positioned by their start and end times.
+Appointments in the timeline month view can be positioned and sized based on their start and end times by setting the [RenderAppointmentsBasedOnTime](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SchedulerTimelineView.html#Syncfusion_Maui_Scheduler_SchedulerTimelineView_RenderAppointmentsBasedOnTime) property of [TimelineView](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SchedulerTimelineView.html) to `true`. By default, the value is `false`, and appointments are displayed across the full width of the corresponding day cells.
 
 {% tabs %}
 {% highlight XAML hl_lines="8 9" %}

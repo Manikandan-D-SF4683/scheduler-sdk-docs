@@ -659,6 +659,8 @@ public partial class MainPage : ContentPage
 {% endhighlight %}
 {% endtabs %}
 
+N> Appointment editor validation is not applicable when `AppointmentEditorTemplate` is used.
+
 ## Customize the appointment editor using template
 
 The `AppointmentEditorTemplate` property of [SfScheduler](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SfScheduler.html) allows you to replace the built-in appointment editor with your own content. The template is used for both adding and editing appointments. The default value is `null`, which displays the built-in editor.

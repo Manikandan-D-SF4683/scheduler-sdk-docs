@@ -71,11 +71,9 @@ this.Content = scheduler;
 
 ![Appointment-buffer-in-.NET-MAUI-SfScheduler](images/appointment-buffer/appointment-buffer.png)
 
-N> 
-
-* The buffer is displayed in the `Day`, `Week`, `WorkWeek`, `TimelineDay`, `TimelineWeek`, and `TimelineWorkWeek` views, when the time scale is enabled. In other views, such as `Month` and `Agenda`, the buffer is not drawn but is still considered for overlap detection. All-day appointments do not have a buffer.
-
-* Negative values, or values greater than `1440` minutes (24 hours), are treated as `0`.
+N>
+- The buffer is displayed in the `Day`, `Week`, `WorkWeek`, `TimelineDay`, `TimelineWeek`, and `TimelineWorkWeek` views, when the time scale is enabled. In other views, such as `Month` and `Agenda`, the buffer is not drawn but is still considered for overlap detection. All-day appointments do not have a buffer.
+- Negative values, or values greater than `1440` minutes (24 hours), are treated as `0`.
 
 ## Map buffer fields from a custom business object
 

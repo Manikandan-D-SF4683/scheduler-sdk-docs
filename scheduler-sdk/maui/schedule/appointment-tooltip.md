@@ -174,16 +174,16 @@ The [AppointmentToolTipTemplate](https://help.syncfusion.com/cr/maui/Syncfusion.
 The tooltip for the built-in Scheduler header elements can be enabled by setting the [IsHeaderToolTipEnabled](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SchedulerHeaderView.html#Syncfusion_Maui_Scheduler_SchedulerHeaderView_IsHeaderToolTipEnabled) property of [SchedulerHeaderView](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.SchedulerHeaderView.html) to `true`. By default, the value is `false`.
 
 {% tabs %}
-{% highlight XAML hl_lines="8" %}
+{% highlight XAML hl_lines="9" %}
 
-<ContentPage   
+<ContentPage
     . . .
     xmlns:scheduler="clr-namespace:Syncfusion.Maui.Scheduler;assembly=Syncfusion.Maui.Scheduler">
 
-    <scheduler:SfScheduler x:Name="scheduler" 
+    <scheduler:SfScheduler x:Name="scheduler"
                            View="Week">
         <scheduler:SfScheduler.HeaderView>
-            <scheduler:SchedulerHeaderView 
+            <scheduler:SchedulerHeaderView
                             IsHeaderToolTipEnabled="True" />
         </scheduler:SfScheduler.HeaderView>
     </scheduler:SfScheduler>

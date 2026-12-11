@@ -357,7 +357,7 @@ this.Scheduler.DaysView.ShowAllDay = false;
 {% endhighlight %}
 {% endtabs %}
 
-N> When the all-day section is hidden, all-day and spanned appointments are not displayed in the `Day`, `Week`, and `WorkWeek` views. The appointments are not removed from the data source and are still displayed in the other views. The property does not affect the `Month`, timeline, and `Agenda` views.
+N> When the all-day section is hidden, all-day and spanned appointments are not displayed in the `Day`, `Week`, and `WorkWeek` views. The appointments are not removed from the data source and are still displayed in the other views. The property does not affect the `Month`, `Timeline`, and `Agenda` views.
 
 ## Display spanned appointments in time slots
 
@@ -1155,7 +1155,7 @@ The current time indicator can be drawn below the appointments by setting the [O
     <scheduler:SfScheduler x:Name="scheduler" 
                            View="Week">
         <scheduler:SfScheduler.CurrentTimeIndicatorSettings>
-            <scheduler:SchedulerCurrentTimeIndicator OnTop="False" />
+            <scheduler:SchedulerCurrentTimeIndicator OnTop="True" />
         </scheduler:SfScheduler.CurrentTimeIndicatorSettings>
     </scheduler:SfScheduler>
 </ContentPage>
@@ -1175,7 +1175,7 @@ public partial class MainPage : ContentPage
         scheduler.View = SchedulerView.Week;
         scheduler.CurrentTimeIndicatorSettings = new SchedulerCurrentTimeIndicator
         {
-            OnTop = false
+            OnTop = true
         };
         this.Content = scheduler;
     }
