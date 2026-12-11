@@ -5,7 +5,10 @@ var scheduleObj = new ej.schedule.Schedule({
     height: '550px',
     selectedDate: new Date(new Date().getFullYear(), 0, 7),
     currentView: 'TimelineMonth',
-    views: ['TimelineMonth', 'Month'],
+    views: [
+        { option: 'TimelineMonth' },
+        { option: 'Month', eventPlacement: 'Slot' }
+    ],
     eventSettings: { dataSource: scheduleData, placement: 'Exact', enableTooltip: true }
 });
 scheduleObj.appendTo('#Schedule');
