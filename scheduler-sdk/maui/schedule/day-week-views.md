@@ -340,7 +340,7 @@ The [ShowAllDay](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Scheduler.S
 When it is set to `false`, the all-day panel, its selection area, and the expander icon are removed, and the time slots use the freed space.
 
 {% tabs %}
-{% highlight xaml tabtitle="MainPage.xaml" hl_lines="4" %}
+{% highlight xaml tabtitle="MainPage.xaml" hl_lines="3" %}
 
 <scheduler:SfScheduler x:Name="Scheduler" View="Week">
     <scheduler:SfScheduler.DaysView>
